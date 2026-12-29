@@ -74,18 +74,26 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 #map{border-radius:12px;overflow:hidden}
 #map-note{color:var(--muted);font-size:14px;padding:8px 0}
 #map-note strong{display:block;color:var(--ink)}
-.timeline{--axis:71px;position:relative;margin:8px 0 18px}
+.timeline{--axis:71px;--time-width:54px;position:relative;margin:8px 0 18px}
 .timeline::before{position:absolute;content:"";top:14px;bottom:14px;left:var(--axis);border-left:2px dotted #bccdce}
-.tl-item{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;column-gap:7px;align-items:start;position:relative;padding:5px 0}
+.tl-item{display:grid;grid-template-columns:var(--time-width) 22px minmax(0,1fr) auto;column-gap:7px;align-items:start;position:relative;padding:5px 0}
 .time{font-size:18px;font-weight:750;line-height:32px;letter-spacing:-.03em;white-space:nowrap}
 .tl-dot{background:var(--day);border-radius:50%;color:white;text-align:center;line-height:22px;font-size:13px;font-weight:650;margin-top:5px;box-shadow:0 0 0 3px var(--paper)}
 .tl-item:last-child .tl-dot::after{content:"";position:absolute;top:35px;bottom:0;left:var(--axis);border-left:2px solid var(--paper)}
 .tl-item details{grid-column:3/-1;grid-row:1;min-width:0}
-.tl-item summary{display:block;font-weight:400}
+.tl-item summary{display:block;font-weight:400;min-height:74px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tl-item summary:active .stop-name{color:var(--accent)}
 .tl-item summary::after{display:none}
 .stop-name{display:flex;gap:8px;align-items:center;min-height:32px;padding-right:62px;font-size:17px;font-weight:700;line-height:1.4}
 .stop-name::after{margin-left:1px;color:#63808b}
 .stop-note{display:block;font-size:15px;line-height:1.5;margin-top:5px}
+.stop-art{display:block;overflow:hidden;background:var(--mist);position:absolute;top:38px;left:0;width:var(--time-width);height:40px;border-radius:8px}
+.stop-art img{display:block;width:100%;height:100%;object-fit:cover}
+.stop-art .art-label{display:none}
+.tl-item details[open] .stop-art{position:relative;inset:auto;width:100%;height:auto;margin-top:10px;border-radius:12px 12px 0 0}
+.tl-item details[open] .stop-art img{height:auto}
+.tl-item details[open] .art-label{display:block}
+.tl-item details[open]:has(.stop-art) .more{margin-top:0;border-radius:0 0 12px 12px}
 .nav{grid-column:4;grid-row:1;position:relative;padding:6px 9px;min-height:34px}
 .via{display:flex;gap:6px;align-items:center;margin:3px 0 3px calc(var(--axis) + 19px);font-size:14px;min-height:27px}
 .via .icon{color:var(--accent)}
@@ -99,7 +107,7 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 .group-title{margin:18px 0 8px;color:var(--accent);font-size:16px;display:flex;align-items:center;gap:8px}
 .group-title::after{content:"";flex:1;border-top:1px solid var(--separator)}
 @media(max-width:380px){
- .timeline{--axis:61px}.tl-item{grid-template-columns:46px 22px minmax(0,1fr) auto;column-gap:5px}
+ .timeline{--axis:61px;--time-width:46px}.tl-item{column-gap:5px}
  .time,.stop-name,.flights b,.rail-times b{font-size:16px}
  .ticket{padding:12px}.coastline{width:66px}.tab{font-size:15px}
  .day-link{grid-template-columns:47px minmax(0,1fr) auto;gap:6px}
@@ -120,7 +128,7 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 #place-cover{position:relative;background:var(--mist)}
 #place-image{display:block;width:100%;aspect-ratio:1.7;max-height:34svh;object-fit:cover}
 #place-image[data-place="lighthouse"]{object-position:center 12%}
-#place-cover figcaption{position:absolute;bottom:10px;left:14px;background:#102c42bf;color:white;padding:3px 9px;font-size:12px;letter-spacing:.06em;border-radius:6px}
+#place-cover figcaption,.art-label{position:absolute;bottom:10px;left:14px;background:#102c42bf;color:white;padding:3px 9px;font-size:12px;letter-spacing:.06em;border-radius:6px}
 .place-info{padding:18px 20px 2px}
 #place-card h2{font-size:22px;line-height:1.35;margin:6px 0}
 #place-close{position:absolute;z-index:1;right:10px;top:10px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--ink);background:#fffef9ee;box-shadow:0 2px 8px #102c4230}
@@ -403,6 +411,7 @@ function transfer(text){
 function locCard(p){
   const i=visible.indexOf(p);
   const time=p.time.match(/\d\d:\d\d/)?.[0]||"备选";
+  const art=illustrations[p.key];
   const q=encodeURIComponent("海参崴 "+p.name.split(" · ")[0]);
   const links=[anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google 地图","btn")];
   if(p.tel)links.push(anchor("tel:"+p.tel,"致电","btn"));
@@ -411,7 +420,10 @@ function locCard(p){
   return `${i>0?transfer(p.via):""}<article class="tl-item" id="stop-${i}">
     <span class="time">${time}</span><span class="tl-dot">${i+1}</span>
     <details>
-      <summary><span class="stop-name">${p.title}</span><span class="stop-note">${p.brief}</span></summary>
+      <summary>
+        <span class="stop-name">${p.title}</span><span class="stop-note">${p.brief}</span>
+        ${art?`<span class="stop-art"><img src="${art.src}" alt="${art.alt}" decoding="async"><span class="art-label">旅行插画</span></span>`:""}
+      </summary>
       <div class="more"><strong>${p.time==="—"?"":p.time+" · "}${p.name}</strong>
         <div class="ru" lang="ru">${p.ru}</div><p>${p.desc}</p>${p.detail?`<p>${p.detail}</p>`:""}
         <div class="links">${links.join("")}</div>
