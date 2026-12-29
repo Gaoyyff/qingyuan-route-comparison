@@ -5,32 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>海参崴 · 六人跨年行程｜12.31 — 01.03</title>
 <meta name="description" content="凡尔赛酒店出发：机场快线、跨年烟花、包车海岸线、市区漫步和马林斯基剧院。含强风备选、俄文地址和购票短句。">
-<meta name="theme-color" content="#f3f6f9">
+<meta name="theme-color" content="#faf9f5">
 <style>
 /* trip-map-builder · mobile timeline and offline route plates */
-:root{
-  --bg-secondary:#f3f6f9;--bg-grouped:#e8eef4;--bg-elevated:#fff;--text-primary:#162e45;
-  --text-secondary:#486078;--accent:#125989;--separator:#d9e3eb;--warm:#90441c;
-  --radius-md:14px;--radius-lg:20px;--safe-bottom:env(safe-area-inset-bottom,0px);
-  --shadow-sm:0 1px 3px rgba(24,52,78,.07)
-}
+:root{--paper:#faf9f5;--mist:#e6eff0;--ink:#153449;--muted:#455d69;--accent:#145876;--separator:#d6deda;--warm:#a04414}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--text-primary);background:var(--bg-secondary);font-variant-numeric:tabular-nums}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 button,a{font:inherit;touch-action:manipulation}
 button,summary{cursor:pointer}
 button{border:0;background:none;color:inherit}
 a{color:var(--accent);text-underline-offset:3px}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e38a43;outline-offset:2px}
-[hidden]{display:none!important}
-.tabs{position:sticky;top:0;z-index:1100;display:flex;gap:4px;justify-content:center;padding:calc(9px + env(safe-area-inset-top,0px)) 6px 9px;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--separator)}
-.tab,.switch button{padding:9px 14px;border-radius:12px;font-weight:650;font-size:14px}
-.tab small{display:block;font-size:11px;font-weight:500}
-.tab.active,.switch .active{background:var(--accent);color:white}
-.layout{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px;align-items:start}
-.atlas{position:sticky;top:90px;min-width:0;overflow:hidden;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
-.links,.line,.switch,.refs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.map-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;gap:8px}
-.map-head h2{font-size:16px;line-height:1.4}
+:focus-visible{outline:3px solid #2581af;outline-offset:2px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:env(safe-area-inset-top,0px) 6px 0;background:var(--paper);border-bottom:1px solid var(--separator)}
+.tab{flex:1;max-width:145px;padding:8px 0 6px;color:var(--muted);border-bottom:3px solid transparent;font-weight:650;line-height:1.4}
+.tab small{display:block;font-size:13px;font-weight:500}
+.tab.active{color:var(--accent);border-color:currentColor}
+.content{max-width:756px;margin:auto;padding:22px clamp(14px,4vw,30px) calc(32px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+.hero{position:relative;isolation:isolate}
+.coastline{position:absolute;right:0;top:-8px;width:clamp(68px,21vw,124px);color:#548894;z-index:-1}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.05em;font-weight:650}
+h1{font-size:clamp(23px,5.8vw,32px);line-height:1.3;letter-spacing:.01em;margin:5px 0 8px;text-wrap:balance}
+.hero p,.caption,.foot,.stop-note,.more,.via,.day-link small,.checklist small{color:var(--muted)}
+.hero p{font-size:15px}
+.icon{vertical-align:-.18em;width:1.18em;height:1.18em;flex:none}
+.section-head{font-size:18px;margin:23px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.caption,.foot{font-size:13px;font-weight:450}
+.foot{margin-top:24px;border-top:1px solid var(--separator);padding-top:12px}
+.ticket{margin-top:15px;padding:13px 16px;background:var(--mist);border-radius:14px;font-size:14px}
+.flights{display:flex;gap:10px;padding-bottom:10px;border-bottom:1px dashed #afc3c6;margin-bottom:10px}
+.flights div{flex:1}
+.flights div+div{padding-left:14px;border-left:1px solid #c0d1d2}
+.flights span,.ticket small{display:block;color:var(--muted);font-size:13px}
+.flights b{display:block;font-size:18px;margin-top:2px}
+.hotel{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.day-link,.deadline{display:grid;grid-template-columns:57px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--separator)}
+.day-link b{font-size:17px;color:var(--accent)}
+.day-link strong{font-weight:650;display:block}
+.day-link small{display:block;font-size:14px;margin-top:2px;text-wrap:balance}
+.day-link:hover,summary:hover{color:var(--accent)}
+.deadline{font-size:15px;padding:8px 0;grid-template-columns:57px 1fr}
+.deadline b,.stop-note b,.alert b{color:var(--warm)}
+.alert{font-size:15px;background:#fdf0e2;border-left:3px solid #cf743d;padding:9px 12px;margin:12px 0;color:#67381e}
+.alert a{color:inherit}
+.checklist{list-style:none}
+.checklist label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:9px 0;border-top:1px solid var(--separator)}
+.checklist input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin-top:2px}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.checklist small{display:block;font-size:14px}
+.switch,.tools,.links,.refs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.switch{background:var(--mist);padding:4px;border-radius:12px;margin:12px 0;gap:4px}
+.switch button{flex:1;padding:8px 3px;min-height:40px;font-size:15px;border-radius:9px;font-weight:600}
+.switch .active{background:var(--ink);color:white}
+summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after,.stop-name::after,.day-link::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 5px 4px auto;flex:none}
+details[open]>summary::after,details[open]>summary .stop-name::after{transform:rotate(225deg);margin-bottom:-2px}
+.day-link::after{transform:rotate(-45deg);margin-bottom:0;color:var(--accent)}
+.fold{border-top:1px solid var(--separator);margin-top:8px;padding:3px 0}
+.fold p,.more p{margin:6px 0 10px;font-size:15px;color:var(--muted)}
+.tools{margin:12px 0 16px;align-items:flex-start}
+.tools details{flex:1 1 120px;min-width:0}
+.tools details[open]{flex-basis:100%}
+.tools summary,.btn,.nav{background:var(--mist);color:var(--accent);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:650;text-decoration:none}
+.tools summary{justify-content:center}
+.tools summary::after{margin-left:2px}
+.map-head{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;font-size:16px}
+#atlas{max-width:540px;margin-inline:auto}
+#map{border-radius:12px;overflow:hidden}
+#map-note{color:var(--muted);font-size:14px;padding:8px 0}
+#map-note strong{display:block;color:var(--ink)}
+.timeline{--axis:71px;position:relative;margin:8px 0 18px}
+.timeline::before{position:absolute;content:"";top:14px;bottom:14px;left:var(--axis);border-left:2px dotted #bccdce}
+.tl-item{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;column-gap:7px;align-items:start;position:relative;padding:5px 0}
+.time{font-size:18px;font-weight:750;line-height:32px;letter-spacing:-.03em;white-space:nowrap}
+.tl-dot{background:var(--day);border-radius:50%;color:white;text-align:center;line-height:22px;font-size:13px;font-weight:650;margin-top:5px;box-shadow:0 0 0 3px var(--paper)}
+.tl-item:last-child .tl-dot::after{content:"";position:absolute;top:35px;bottom:0;left:var(--axis);border-left:2px solid var(--paper)}
+.tl-item details{grid-column:3/-1;grid-row:1;min-width:0}
+.tl-item summary{display:block;font-weight:400}
+.tl-item summary::after{display:none}
+.stop-name{display:flex;gap:8px;align-items:center;min-height:32px;padding-right:62px;font-size:17px;font-weight:700;line-height:1.4}
+.stop-name::after{margin-left:1px;color:#63808b}
+.stop-note{display:block;font-size:15px;line-height:1.5;margin-top:5px}
+.nav{grid-column:4;grid-row:1;position:relative;padding:6px 9px;min-height:34px}
+.via{display:flex;gap:6px;align-items:center;margin:3px 0 3px calc(var(--axis) + 19px);font-size:14px;min-height:27px}
+.via .icon{color:var(--accent)}
+.more,blockquote{font-size:15px;margin-top:10px;padding:12px;background:#fff;border-radius:12px;user-select:text}
+.more strong{color:var(--ink)}
+.ru{margin:6px 0;color:var(--accent)}
+.refs,.links{font-size:14px;gap:8px 12px;margin:8px 0}
+.rail-times{display:flex;justify-content:space-between;gap:10px;margin:10px 0;color:var(--accent);font-size:14px}
+.rail-times b{font-size:17px;display:block}
+.rail-times div+div{border-left:1px dashed #afc3c6;padding-left:12px;color:var(--warm)}
+.group-title{margin:18px 0 8px;color:var(--accent);font-size:16px;display:flex;align-items:center;gap:8px}
+.group-title::after{content:"";flex:1;border-top:1px solid var(--separator)}
+@media(max-width:380px){
+ .timeline{--axis:61px}.tl-item{grid-template-columns:46px 22px minmax(0,1fr) auto;column-gap:5px}
+ .time,.stop-name,.flights b,.rail-times b{font-size:16px}
+ .ticket{padding:12px}.coastline{width:66px}.tab{font-size:15px}
+ .day-link{grid-template-columns:47px minmax(0,1fr) auto;gap:6px}
+ .tools summary{padding-inline:5px}.switch button{font-size:14px}
+}
+@media print{.tabs,.switch,.links,.nav{display:none}.tl-item,.plate{break-inside:avoid}body{print-color-adjust:exact}}
 .north{display:flex;align-items:center;gap:4px;font-size:12px;color:#39576b;white-space:nowrap}
 #map svg{display:block;width:100%;height:auto}
 .map-head+div,.plate+.plate{border-top:1px solid var(--separator)}
@@ -38,79 +113,25 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e3
 .rail-strip{display:flex;align-items:center;gap:9px;padding:10px 14px;background:#e2edf5;color:#184564;font-size:14px;line-height:1.4}
 .rail-strip span{flex:1;text-align:center;font-size:12px;border-bottom:2px dashed #557994;padding-bottom:3px}
 .rail-strip small{display:block;font-weight:500}
-#map-note,.caption{color:var(--text-secondary);font-size:12px}
-#map-note{padding:10px 14px;line-height:1.6}
-#map-note strong{display:block;font-size:13px;color:var(--text-primary);margin-bottom:3px}
-@media(min-width:821px) and (max-height:890px){.atlas{position:static}}
-.content{min-width:0;padding-bottom:calc(36px + var(--safe-bottom));overflow-wrap:anywhere}
-.hero{padding:22px;color:white;background:#153b54;border-radius:var(--radius-lg)}
-.kicker{font-size:12px;font-weight:650;letter-spacing:.11em;color:#b9dfed}
-h1{font-size:clamp(23px,4vw,30px);line-height:1.3;margin:6px 0}
-.hero p{font-size:14px;color:#deedf4}
-.hero a{color:white}
-.section-head{font-size:17px;margin:20px 0 9px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.info-card,.card,details,.day-link{background:white;border-radius:var(--radius-md);padding:15px;box-shadow:var(--shadow-sm)}
-.info-card small{color:var(--text-secondary);display:block}
-.info-card strong{font-size:16px}
-.day-link{display:block;text-align:left;width:100%;margin:8px 0;border-left:4px solid var(--day)}
-.day-link b{display:block;font-size:16px}
-.day-link span,.desc,details p,.route-bar{color:var(--text-secondary);font-size:14px}
-.day-link .milestones{display:block;color:var(--day);font-weight:650;margin-top:5px;text-wrap:balance}
-.reminders{list-style:none;font-size:14px}
-.reminders li+li{margin-top:10px;padding-top:10px;border-top:1px solid var(--separator)}
-.reminders b{color:var(--accent);margin-right:6px}
-.overview .hero p+p{margin-top:10px}
-.overview .hero a{font-weight:650}
-.route-bar{padding:12px 0 0}
-.notice{background:#fff1df;color:#703612;border-radius:var(--radius-md);margin:12px 0;padding:13px 15px;font-size:14px}
-.notice a{color:inherit}
-.switch{margin-top:12px;background:var(--bg-grouped);padding:4px;border-radius:14px;gap:4px}
-.switch button{flex:1;padding:9px 5px;min-width:110px}
-.timeline{position:relative;padding-left:28px;margin-top:12px}
-.timeline:before{position:absolute;content:"";top:20px;bottom:22px;left:10px;width:2px;background:var(--separator)}
-.tl-item{position:relative;margin-bottom:11px}
-.tl-dot{position:absolute;left:-29px;top:14px;background:var(--day);color:white;border-radius:50%;width:24px;text-align:center;font-size:12px;line-height:24px;font-weight:bold}
-.line{justify-content:space-between;font-size:13px}
-.time{font-size:15px;font-weight:750;color:var(--day)}
-.name{font-size:17px;line-height:1.4;margin:3px 0}
-.ru{color:var(--text-secondary);font-size:13px;user-select:text;margin-bottom:7px}
-.links,.refs{margin-top:10px}
-.btn{display:inline-block;padding:8px 11px;background:var(--bg-grouped);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;color:var(--accent)}
-.nav{background:var(--accent);color:white}
-details{margin-top:10px;font-size:14px}
-summary{font-weight:650}
-details p{margin-top:8px}
-blockquote{background:var(--bg-secondary);padding:10px 12px;border-radius:9px;margin-top:8px;user-select:text}
-.refs{font-size:13px;gap:8px 14px}
-.foot{font-size:12px;color:var(--text-secondary);margin:20px auto}
-@media(max-width:820px){
- .layout{display:block;padding:12px;max-width:660px}
- .atlas{position:relative;top:auto;margin-bottom:12px}
- .layout:has(.overview){display:flex;flex-direction:column;gap:12px;align-items:stretch}
- .layout:has(.overview) .atlas{order:1}
- .overview{padding-bottom:0}
- .overview .foot{margin-bottom:0}
- .tab{flex:1;max-width:90px;padding:6px 2px;font-size:13px}
- .hero{padding:17px}.card,.info-card{padding:13px}
-}
-@media print{.tabs,.switch,.links{display:none}.layout{display:block}.atlas{position:static;width:105mm;margin:0 auto 12px;print-color-adjust:exact}.card,.atlas{break-inside:avoid}}
 </style>
 </head>
 <body>
 <nav class="tabs" id="tabs" aria-label="行程日期"></nav>
-<div class="layout">
+<main class="content" id="content"></main>
+<template id="map-template">
+  <details>
+  <summary>查看路线图</summary>
   <aside class="atlas" id="atlas" aria-labelledby="map-title">
     <div class="map-head">
-      <h2 id="map-title">海参崴 · 市中心</h2>
+      <strong id="map-title"></strong>
       <span class="north"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path fill="#143b54" d="M7 0L14 18 7 13 0 18Z"/><path fill="#76a7b6" d="M7 0V13L0 18Z"/></svg>北</span>
     </div>
     <div id="map"></div>
     <p id="map-note">静态路线图可随本页离线保存。</p>
   </aside>
-  <main class="content" id="content"></main>
-</div>
-<noscript>请用浏览器打开并启用 JavaScript，或查看同目录的 README.md 文字行程。</noscript>
+  </details>
+</template>
+<noscript>请用浏览器打开并启用 JavaScript。</noscript>
 <script>
 const HOTEL={name:"凡尔赛酒店",ru:"Отель Версаль, Светланская, 10",lat:43.11670,lng:131.87964,type:"hotel",url:"https://www.hotel-versailles.com/contacts/"};
 const trainURL="https://aerovlad.ru/ru/transport/trains";
@@ -155,85 +176,85 @@ const P={
   choco:place("Приморский кондитер · 巧克力","Приморский кондитер, Светланская, 17",43.116252,131.883826,"spot",gis("70000001110699210")),
   gum:place("大古姆 · 新年手作市集","Большой ГУМ, Светланская, 35",43.115446,131.887937,"spot",marketURL)
 };
-function stop(key,time,mode,desc,extra={}){
-  return {...P[key],key,time,mode,desc,...extra};
+function stop(key,time,title,via,brief,desc,extra={}){
+  return {...P[key],key,time,title,via,brief,desc,...extra};
 }
-const alt=(key,mode,desc)=>stop(key,"—",mode,desc);
+const alt=(key,brief,desc)=>stop(key,"—",P[key].name.split(" · ")[0],"",brief,desc);
 const coast=[
-  stop("hotel","09:30","包车出发","先走耗时最不确定、离酒店最远的俄罗斯岛，回程再看离城近、能缩短的灯塔。过金角桥、俄罗斯岛大桥，预留 50–65 分钟。"),
-  stop("trail","10:20–13:00","限时徒步","从大学大道柏油路尽头到卡尔平斯基湾约 15 分钟，再到海角单程约 2.5 公里。六人只走安全段，不以走到尖端为目标。11:40 最迟原路折返，出发晚也不顺延；13:00 全员回车。",{detail:"请司机发实际合法下车点并在原地等候。图中仅标海角方向，不标步道。林道结冰、能见度差、风力增大、队友手脚麻木均立即返回。不靠崖边，不下礁石，不喂狐狸。"}),
-  stop("trail","13:00–13:15","车内路餐","在车内吃三明治、巧克力，喝热水。13:15 前开往灯塔，预留 55–70 分钟。预计 14:25 后才到或回城超时就跳过灯塔。"),
-  stop("lighthouse","14:10–14:45","岸边短停","留在陆地观景，图上标的是灯塔方向，并非下车点。堤道约 700 米，涨潮或结冰时不走，不踩冰面。14:45 最晚开车返城，留 45 分钟。"),
-  stop("hotel","15:30 前","包车结束","回酒店换干衣、喝热饮。16:00 后只逛步行街与壁画，博物馆不再硬塞。")
+  stop("hotel","09:30","酒店出发","","先往俄罗斯岛，回程再看灯塔。","先走耗时最不确定、离酒店最远的俄罗斯岛，回程再看离城近、能缩短的灯塔。过金角桥、俄罗斯岛大桥，预留 50–65 分钟。"),
+  stop("trail","10:20–13:00","托比津海角","包车过桥 · 50–65 分钟","<b>11:40 最迟折返，13:00 回车。</b>有冰或风大立即撤回。","从大学大道柏油路尽头到卡尔平斯基湾约 15 分钟，再到海角单程约 2.5 公里。六人只走安全段，不以走到尖端为目标。11:40 最迟原路折返，出发晚也不顺延；13:00 全员回车。",{detail:"请司机发实际合法下车点并在原地等候。图中仅标海角方向，不标步道。林道结冰、能见度差、风力增大、队友手脚麻木均立即返回。不靠崖边，不下礁石，不喂狐狸。"}),
+  stop("trail","13:00–13:15","车内午餐","","吃路餐，13:15 前出发。预计 14:25 后才到就跳过灯塔。","在车内吃三明治、巧克力，喝热水。13:15 前开往灯塔，预留 55–70 分钟。预计 14:25 后才到或回城超时就跳过灯塔。"),
+  stop("lighthouse","14:10–14:45","托卡内夫灯塔","包车 · 55–70 分钟","只在岸上看，<b>14:45 最晚返城。</b>","留在陆地观景，图上标的是灯塔方向，并非下车点。堤道约 700 米，涨潮或结冰时不走，不踩冰面。14:45 最晚开车返城，留 45 分钟。"),
+  stop("hotel","15:30 前","回到酒店","包车返程 · 预留 45 分钟","15:30 前结束用车，换干衣、喝热饮。","回酒店换干衣、喝热饮。16:00 后只逛步行街与壁画，博物馆不再硬塞。")
 ];
 const sheltered=[
-  stop("hotel","09:30","司机酒店接","先看桥梁管制、能见度和路面，不去海角。司机判断道路不安全就取消出车，在酒店休整。正常至灯塔岸边预留 25–35 分钟。"),
-  stop("lighthouse","10:05–10:20","可跳过","只在司机确认安全的陆地停车点远眺。风大不下车；不徒步去塔下，不走窄堤、礁石和海冰。10:20 离开，回城约 30–45 分钟。"),
-  stop("square","11:05–11:45","市区车览","请司机沿 Светланская 看老建筑、古姆外墙和教堂。只在允许停车的地点停留。路况差就直接回酒店，不必用满 6 小时。"),
-  stop("canteen","12:00–12:50","酒店同址午餐","门牌和酒店相同，找一楼独立入口。选红菜汤、肉饼配土豆泥和热茶，官网常规人均 400–500 ₽。如未开，先用路餐，请前台推荐已营业的店。"),
-  stop("museum","13:10–14:40","室内主选","车送或从酒店步行约 6–10 分钟。看远东历史、城市老照片和常设展。官网列有元旦 15:00 活动，普通展厅当日时段请先致电核实。"),
-  stop("hotel","14:45–15:30","结束用车","博物馆出来回酒店休息，15:30 是六小时包车上限。如已提前结束，用步行或两辆车接驳。")
+  stop("hotel","09:30","酒店出发","","先问司机路况。道路不安全就取消出车。","先看桥梁管制、能见度和路面，不去海角。司机判断道路不安全就取消出车，在酒店休整。正常至灯塔岸边预留 25–35 分钟。"),
+  stop("lighthouse","10:05–10:20","托卡内夫灯塔","包车 · 25–35 分钟","只从岸上远看，风大不下车。10:20 离开。","只在司机确认安全的陆地停车点远眺。风大不下车；不徒步去塔下，不走窄堤、礁石和海冰。10:20 离开，回城约 30–45 分钟。"),
+  stop("square","11:05–11:45","中心广场","包车回城 · 30–45 分钟","沿街看古姆和教堂，路滑就直接回酒店。","请司机沿 Светланская 看老建筑、古姆外墙和教堂。只在允许停车的地点停留。路况差就直接回酒店，不必用满 6 小时。"),
+  stop("canteen","12:00–12:50","历史食堂","回酒店一楼","午餐吃红菜汤和肉饼，找独立入口。","门牌和酒店相同，找一楼独立入口。选红菜汤、肉饼配土豆泥和热茶，官网常规人均 400–500 ₽。如未开，先用路餐，请前台推荐已营业的店。"),
+  stop("museum","13:10–14:40","远东历史馆","车送或步行 · 6–10 分钟","先确认开馆时段，看常设展和老照片。","车送或从酒店步行约 6–10 分钟。看远东历史、城市老照片和常设展。官网列有元旦 15:00 活动，普通展厅当日时段请先致电核实。"),
+  stop("hotel","14:45–15:30","回酒店休息","从历史馆返回","<b>15:30 前结束包车。</b>","博物馆出来回酒店休息，15:30 是六小时包车上限。如已提前结束，用步行或两辆车接驳。")
 ];
 const DAYS=[
   {id:0,label:"总览",short:"六人",color:"#125989",locations:[]},
   {id:1,label:"12/31",short:"跨年",date:"12 月 31 日 · 周四",color:"#175b8b",title:"机场快线与跨年烟花",
-   summary:"17:10 落地 · 18:48 末班 · 22:00 广场烟花",
+   summary:"17:10 落地 · 22:00 广场烟花",
    caution:"傍晚预报有雪、风力增强。晚餐 21:10 前离店。烟花按公布节目排在 22:00，临时调整以市政府和现场通知为准。",
    locations:[
-     stop("airport","17:10","CA811 抵达","北京 12:45 起飞。入境、取箱、过海关。一楼公共大厅面向室外往右找 Электропоезд / Экспресс，沿室内连廊到 Аэропорт Кневичи。预留 15–20 分钟安检、买票和进站。",{detail:"17:48 的 №7217 于 18:40 到市区，只有 38 分钟转车，赶上才坐。买普通票到 Владивосток，保留票到出站。提前备好面包，六人跨年夜可能无法及时入座。"}),
-     stop("rail","18:48–19:40","№7219 · 52 分钟","机场末班车，直达终点 Владивосток。参考普通票 185 ₽/人，六人 1,110 ₽。误车就到机场一楼出口正规柜台或用 Yandex Go 叫两辆车直达酒店，预留 60–90 分钟。"),
-     stop("hotel","19:40–20:15","步行约 15–20 分钟","从 Алеутская, 4 沿街向北，在 Светланская 左转至 10 号，办理入住并放行李。提前请前台确认餐厅还能否接六人。"),
-     stop("supra","20:20–21:10","步行 5–10 分钟","只在确认厨房仍接单、可以立即入座时吃。推荐格鲁吉亚汤包 хинкали 和船形芝士面包 хачапури。末班到城不跨区等位，必要时直接在酒店附近吃披萨。",{detail:"2024 年跨年夜曾 21:00 打烊，不能套作本年营业时间。赶上前一班车则约 19:20 就能吃，21:10 前结账。"}),
-     stop("square","21:30–22:15","步行 15–20 分钟","从 Supra 沿市中心街道往东，预留半小时安检、找位置。不要带液体、保温杯和玻璃瓶罐。22:00 看烟花；零点另有大屏致辞，不假定还有一场烟花。"),
-     stop("hotel","22:20 后","步行约 10–15 分钟","沿 Светланская 步行回酒店，避开拥挤路段。确认次日包车改线、准备热水和路餐。"),
+     stop("airport","17:10","抵达海参崴","","CA811 落地。取行李后向右找 Экспресс，沿连廊进站。","北京 12:45 起飞。入境、取箱、过海关。一楼公共大厅面向室外往右找 Электропоезд / Экспресс，沿室内连廊到 Аэропорт Кневичи。预留 15–20 分钟安检、买票和进站。",{detail:"17:48 的 №7217 于 18:40 到市区，只有 38 分钟转车，赶上才坐。买普通票到 Владивосток，保留票到出站。提前备好面包，六人跨年夜可能无法及时入座。"}),
+     stop("rail","18:48–19:40","末班快线","沿室内连廊 · 预留 15–20 分钟","№7219 坐 52 分钟，19:40 抵达市区终点站。","机场末班车，直达终点 Владивосток。参考普通票 185 ₽/人，六人 1,110 ₽。误车就到机场一楼出口正规柜台或用 Yandex Go 叫两辆车直达酒店，预留 60–90 分钟。"),
+     stop("hotel","约 19:55–20:15","凡尔赛酒店","出站向北步行 · 15–20 分钟","约 19:55 到酒店，放行李，请前台确认餐位。","从 Алеутская, 4 沿街向北，在 Светланская 左转至 10 号，办理入住并放行李。提前请前台确认餐厅还能否接六人。"),
+     stop("supra","20:20–21:10","Supra 中心店","步行 · 5–10 分钟","吃汤包和芝士面包。没位改披萨，<b>21:10 前离店。</b>","只在确认厨房仍接单、可以立即入座时吃。推荐格鲁吉亚汤包 хинкали 和船形芝士面包 хачапури。末班到城不跨区等位，必要时直接在酒店附近吃披萨。",{detail:"2024 年跨年夜曾 21:00 打烊，不能套作本年营业时间。赶上前一班车则约 19:20 就能吃，21:10 前结账。"}),
+     stop("square","21:30–22:15","中心广场","向东步行 · 15–20 分钟","安检后找位置，计划 22:00 放烟花。别带液体和保温杯。","从 Supra 沿市中心街道往东，预留半小时安检、找位置。不要带液体、保温杯和玻璃瓶罐。22:00 看烟花；零点另有大屏致辞，不假定还有一场烟花。"),
+     stop("hotel","22:20 后","回酒店","步行 · 10–15 分钟","散场后避开人流，准备明天的热水和路餐。","沿 Светланская 步行回酒店，避开拥挤路段。确认次日包车改线、准备热水和路餐。"),
      alt("romani","第一备选 · 仅限早到","离开市中心，单程打车预留 15–25 分钟。只有赶上 17:48、已确认六人桌且能在 20:40 前离店才考虑。"),
      alt("pizza","第二备选 · 末班时优先","酒店步行约 2–5 分钟。2ГИС 现名为意大利披萨店，按 9 号门牌找。问能否外带，在酒店吃完再去广场。")
    ]},
   {id:2,label:"1/1",short:"包车",date:"1 月 1 日 · 周五",color:"#17675e",title:"六小时包车与帝王蟹",
-   summary:"09:30–15:30 包车 · 16:00 老街 · 18:00 Rakushka",
+   summary:"09:30 包车 · 18:00 Rakushka",
    caution:"元旦白天预报 −16～−14°C，风 18–23 米/秒，路面结冰。按当前预报取消海角徒步。只有风明显减弱、桥路开放、步道无冰且向导确认安全，才考虑两点版。",
    locations:[
-     stop("fountain","16:00–16:15","酒店步行约 5–10 分钟","将 2 日的喷泉广场移到今天。走福金步行街看灯饰，冬季不以喷水为目标。大风直接跳过体育港海边，从街内侧开始。"),
-     stop("artShop","16:15–16:40","顺路取暖","挑海港插画、灯塔冰箱贴、徽章、帆布袋。店里有邮筒，可以问邮资寄明信片。冬季常规 10–19 时；元旦不开就 3 日补。"),
-     stop("mural","16:45–17:15","步行 5–10 分钟","到 Семёновская 1д 的公共院落看老居民与舞龙壁画，再看 3 号老阳台。只走开放通道。风大或结冰就回酒店，3 日上午再来。"),
-     stop("crab","18:00–20:00","六人晚餐 · 需确认","从壁画区步行约 10–15 分钟，或酒店步行约 5–10 分钟。订桌时单独问整只堪察加帝王蟹，不把蟹肉菜当作有活整蟹。先称重核总价，再加扇贝、青口和热汤。",{detail:"元旦营业、蟹库存及现价未确认。若按 100 克计价，整蟹费用 = 公斤数 × 10 × 每百克单价，另问加工和服务费。若改吃蟹腿，确认价格按带壳还是净重。"}),
+     stop("fountain","16:00–16:15","喷泉广场","从酒店步行 · 5–10 分钟","沿福金街看灯饰，风大就跳过海边。","将 2 日的喷泉广场移到今天。走福金步行街看灯饰，冬季不以喷水为目标。大风直接跳过体育港海边，从街内侧开始。"),
+     stop("artShop","16:15–16:40","插画小店","沿福金街向东走","挑明信片和灯塔徽章，不开门就 3 日补。","挑海港插画、灯塔冰箱贴、徽章、帆布袋。店里有邮筒，可以问邮资寄明信片。冬季常规 10–19 时；元旦不开就 3 日补。"),
+     stop("mural","16:45–17:15","百万街壁画","步行 · 5–10 分钟","看老街院落和舞龙壁画，路滑就回酒店。","到 Семёновская 1д 的公共院落看老居民与舞龙壁画，再看 3 号老阳台。只走开放通道。风大或结冰就回酒店，3 日上午再来。"),
+     stop("crab","18:00–20:00","Rakushka","步行 · 10–15 分钟","先确认六人桌和整蟹，称重问清含加工费总价。","从壁画区步行约 10–15 分钟，或酒店步行约 5–10 分钟。订桌时单独问整只堪察加帝王蟹，不把蟹肉菜当作有活整蟹。先称重核总价，再加扇贝、青口和热汤。",{detail:"元旦营业、蟹库存及现价未确认。若按 100 克计价，整蟹费用 = 公斤数 × 10 × 每百克单价，另问加工和服务费。若改吃蟹腿，确认价格按带壳还是净重。"}),
      alt("ocean","备选 · 先电话确认","若 Rakushka 不营业或无蟹，再问这家是否有整蟹及六人桌。确认后用两辆车，市区预留 15–25 分钟。")
    ]},
   {id:3,label:"1/2",short:"看剧",date:"1 月 2 日 · 周六",color:"#694d86",title:"正午炮与《胡桃夹子》",
-   summary:"白天分队 · 16:10 酒店会合 · 19:00 大剧场",
+   summary:"16:10 酒店集合 · 19:00 开演",
    caution:"海豹队白天自行安排。两队 15:30 互报位置，16:10 在凡尔赛大堂集合。每人保存自己的票，迟归者最晚 18:15 直接到剧院入口。",
    locations:[
-     stop("hotel","08:20–08:45","早餐","酒店早餐或一楼历史食堂。带卢布零钱、证件；大背包留在酒店。步行约 15 分钟去火车站对面的列宁像。"),
-     stop("market","09:00–09:20","列宁像与早市同站","列宁像在老火车站对面，不是跨年广场。周末通常有农贸摊位，未查到 1 月 2 日开市公告；没摊就拍车站，不等。"),
-     stop("rail","09:20–09:35","顺买明天的票","过街去 4 号郊区列车候车楼，买 1 月 3 日去机场的六张普通票，并核对 13:11 班次。人多可改返程当天买。"),
-     stop("church","09:50–10:05","步行约 15 分钟","沿市区主街回到中心广场东侧，拍白墙金顶。遇礼拜只看外观；广场喷泉和福金街喷泉是两处。"),
-     stop("sub","10:15–10:55","步行约 10 分钟","元旦假期 1–10 日 10:00–18:00 开放，17:30 止入。成人 200 ₽，只收现金，不带大件行李和背包。重点看中央控制舱与鱼雷舱。",{pay:{cash:1}}),
-     stop("arch","11:00–11:25","步行约 5 分钟","穿过纪念区到凯旋门，拍拱门和街景。提前结束可就近进室内取暖，不在风口干等。"),
-     stop("gun","11:45–12:05","公共步道等午炮","回到潜艇旁公共滨海步道。当地惯例 12:00 鸣一声午炮，未确认当日是否照常。不到封闭码头，不越过围栏；12:05 没听到也去吃饭。"),
-     stop("pie","12:10–13:00","步行约 5–10 分钟","建议吃 чебурек 肉馅炸饼、热汤或俄式饺子 пельмени。门店在地下层；排队超过 15 分钟换古姆附近披萨。"),
-     stop("funicular","13:20–13:50","打车 10–20 分钟","下站坐到上站约 1.5 分钟。常规周六 07:00–20:00，有维护间隔，节日看现场。未开或排队长就直奔美术馆，不走结冰长阶梯。"),
-     stop("view","13:50–14:15","选去 · 看风力","上站和新平台并不是同一点，另按开放人行道前往，约 10–20 分钟。预报风 12–17 米/秒，有冰或风大取消观景。14:15 前叫车去美术馆。"),
-     stop("gallery","14:40–15:40","打车 15–25 分钟","选 Алеутская 12 主馆。寒假展选俄罗斯艺术或套娃展其一。当天开馆及售票以现场为准；若闭馆，改去古姆市集，15:45 前返酒店。"),
-     stop("hotel","16:10","六人会合","市区队预留步行约 10 分钟回大堂，取票和换衣。海豹队若回程延迟，直接发剧院俄文定位，别让六人一起等。",{joint:true}),
-     stop("tiama","16:20–17:25","步行约 8–10 分钟","意式餐厅，建议提前确认六人桌，按意面、披萨和沙拉快速点单。告诉店员 17:25 前要结账；未确认有位则留在酒店同址食堂。",{joint:true}),
-     stop("theatre","17:35 出发","过金角桥 · 两车","17:15 左右叫车，17:35 前两辆车都开出，预留 25–40 分钟。道路结冰提前走。导航 Фастовская, 20，不要选圣彼得堡本院。",{joint:true}),
-     stop("theatre","18:15 到场","19:00–约 21:10","在大剧场入口会合，安检、寄外套、找座。核对票面 19:00 场；官网时长 2 小时 10 分钟，含一次中场休息。",{joint:true}),
-     stop("hotel","21:25 后","两辆车返店","取衣后在同一上车点集合，返店预留 25–40 分钟。晚上分好行李，把火车票和护照单独放好。",{joint:true}),
+     stop("hotel","08:20–08:45","酒店早餐","","带证件和卢布零钱，大背包留酒店。","酒店早餐或一楼历史食堂。带卢布零钱、证件；大背包留在酒店。步行约 15 分钟去火车站对面的列宁像。"),
+     stop("market","09:00–09:20","列宁像与早市","步行 · 约 15 分钟","早市当天未确认，没有摊位就拍老车站。","列宁像在老火车站对面，不是跨年广场。周末通常有农贸摊位，未查到 1 月 2 日开市公告；没摊就拍车站，不等。"),
+     stop("rail","09:20–09:35","市区火车站","过街去郊区列车楼","顺手买六张明天 13:11 去机场的票。","过街去 4 号郊区列车候车楼，买 1 月 3 日去机场的六张普通票，并核对 13:11 班次。人多可改返程当天买。"),
+     stop("church","09:50–10:05","变容大教堂","步行 · 约 15 分钟","在中心广场东侧拍金顶，礼拜时只看外观。","沿市区主街回到中心广场东侧，拍白墙金顶。遇礼拜只看外观；广场喷泉和福金街喷泉是两处。"),
+     stop("sub","10:15–10:55","C-56 潜艇","步行 · 约 10 分钟","成人 200 ₽，<b>只收现金，不带背包。</b>","元旦假期 1–10 日 10:00–18:00 开放，17:30 止入。成人 200 ₽，只收现金，不带大件行李和背包。重点看中央控制舱与鱼雷舱。",{pay:{cash:1}}),
+     stop("arch","11:00–11:25","凯旋门","步行 · 约 5 分钟","拍拱门和街景，早点结束就进室内取暖。","穿过纪念区到凯旋门，拍拱门和街景。提前结束可就近进室内取暖，不在风口干等。"),
+     stop("gun","11:45–12:05","港口等午炮","走回潜艇旁的公共步道","通常 12:00 响一声，节日未确认。12:05 就走。","回到潜艇旁公共滨海步道。当地惯例 12:00 鸣一声午炮，未确认当日是否照常。不到封闭码头，不越过围栏；12:05 没听到也去吃饭。"),
+     stop("pie","12:10–13:00","俄式简餐","步行 · 5–10 分钟","地下层吃炸饼和热汤，等位超 15 分钟改披萨。","建议吃 чебурек 肉馅炸饼、热汤或俄式饺子 пельмени。门店在地下层；排队超过 15 分钟换古姆附近披萨。"),
+     stop("funicular","13:20–13:50","鹰巢山缆车","打车 · 10–20 分钟","从下站上山。停运或排长队就直奔美术馆。","下站坐到上站约 1.5 分钟。常规周六 07:00–20:00，有维护间隔，节日看现场。未开或排队长就直奔美术馆，不走结冰长阶梯。"),
+     stop("view","13:50–14:15","山顶观景台","上站再步行 · 10–20 分钟","风大或结冰就跳过，14:15 前叫车。","上站和新平台并不是同一点，另按开放人行道前往，约 10–20 分钟。预报风 12–17 米/秒，有冰或风大取消观景。14:15 前叫车去美术馆。"),
+     stop("gallery","14:40–15:40","美术馆主馆","打车 · 15–25 分钟","选一个展，<b>15:45 前离馆返店。</b>","选 Алеутская 12 主馆。寒假展选俄罗斯艺术或套娃展其一。当天开馆及售票以现场为准；若闭馆，改去古姆市集，15:45 前返酒店。"),
+     stop("hotel","16:10","酒店大堂集合","市区队从美术馆步行约 10 分钟","换衣、带好剧票。迟归者 18:15 前直接到剧院。","市区队预留步行约 10 分钟回大堂，取票和换衣。海豹队若回程延迟，直接发剧院俄文定位，别让六人一起等。",{joint:true}),
+     stop("tiama","16:20–17:25","Tiama 晚餐","步行 · 8–10 分钟","17:15 叫车，<b>17:25 前结账。</b>没位就吃酒店食堂。","意式餐厅，建议提前确认六人桌，按意面、披萨和沙拉快速点单。告诉店员 17:25 前要结账；未确认有位则留在酒店同址食堂。",{joint:true}),
+     stop("theatre","17:35 出发","出发去剧院","","两辆车都要出发，目的地选滨海舞台。","17:15 左右叫车，17:35 前两辆车都开出，预留 25–40 分钟。道路结冰提前走。导航 Фастовская, 20，不要选圣彼得堡本院。",{joint:true}),
+     stop("theatre","18:15 到场","马林斯基剧院","打车过金角桥 · 25–40 分钟","入口会合，寄外套。19:00《胡桃夹子》，约 21:10 散场。","在大剧场入口会合，安检、寄外套、找座。核对票面 19:00 场；官网时长 2 小时 10 分钟，含一次中场休息。",{joint:true}),
+     stop("hotel","21:25 后","回酒店","散场后打两辆车 · 25–40 分钟","统一上车点，回去后分好行李和车票。","取衣后在同一上车点集合，返店预留 25–40 分钟。晚上分好行李，把火车票和护照单独放好。",{joint:true}),
      alt("lunch","午餐备选","古姆后院的披萨简餐；如果下午太冷，可提前逛古姆再去美术馆。"),
      {...alt("canteen","晚餐备选","就在集合点同一门牌。先吃热汤、肉饼和土豆泥，队员分批到也能分批取餐。17:35 发车时间不变。"),joint:true}
    ]},
   {id:4,label:"1/3",short:"返程",date:"1 月 3 日 · 周日",color:"#76532a",title:"新年市集与机场快线",
-   summary:"12:10 离店 · 13:11 火车 · 19:05 KN878",
+   summary:"13:11 火车 · 19:05 起飞",
    caution:"下一班 16:24 发、17:16 才到，距起飞只剩 109 分钟。错过 13:11 就直接叫两辆车，不等下一班。",
    locations:[
-     stop("hotel","08:30–09:15","早餐、退房寄存","行李先留前台，确认取件方式。昨天没逛到壁画可先去看 15 分钟；若要补插画店，10:00 去店里，和古姆二选一。"),
-     stop("choco","09:30–09:55","步行 5–10 分钟","原包装的本地巧克力适合分同事；想尝当地特色就找 Приморские 鸟乳糖，检查保质期与储存要求。常规 09:00 起，节日不开门不要等。"),
-     stop("gum","10:00–11:00","沿主街向东约 8 分钟","大古姆已公布 1 月 2、3 日的新年市集。先逛一楼本地设计和手作礼品，二楼看圣诞树与装饰展。优先轻便、好装箱的小件，11:00 离开。"),
-     stop("canteen","11:15–11:50","步行回酒店同址","取餐快的早午餐，选汤、炖肉或烘焙点心。若排队，带面包去车站，机场再补。"),
-     stop("hotel","12:00–12:10","取行李、清点人数","12:10 离店。拖箱步行约 15–20 分钟，路滑或箱子多改预叫两辆车，提前至 12:00 出发。"),
-     stop("rail","12:30 到站","13:11 发车 · №7113","认准 Алеутская 4 的郊区列车楼，在老站 2 号旁。过安检找 Кассы，未买票就现场买。看屏幕 Аэропорт Кневичи 和站台号，提前上车。",{detail:"普通单程票可当天或提前 10 天买，无指定座不保证六人连座。机场官网参考 185 ₽/人，以跨年后窗口票价为准。班次出发前再查。若停运或误车立刻叫两辆车，行程预留 60–90 分钟，风雪再加量。"}),
-     stop("airport","14:03 到机场","火车 52 分钟","沿室内连廊进航站楼，距起飞约 5 小时。先核对国际出发柜台、吃饭和整理行李，柜台开放后办托运、出境及安检。"),
-     stop("airport","19:05 起飞","中国联合航空 KN878","海参崴 19:05 → 北京 19:55（北京时间）。起飞时间和登机口以航司通知为准。"),
+     stop("hotel","08:30–09:15","退房寄存","","吃早餐，行李放前台。插画店和古姆二选一。","行李先留前台，确认取件方式。昨天没逛到壁画可先去看 15 分钟；若要补插画店，10:00 去店里，和古姆二选一。"),
+     stop("choco","09:30–09:55","巧克力店","步行 · 5–10 分钟","挑本地巧克力和鸟乳糖，没开门就跳过。","原包装的本地巧克力适合分同事；想尝当地特色就找 Приморские 鸟乳糖，检查保质期与储存要求。常规 09:00 起，节日不开门不要等。"),
+     stop("gum","10:00–11:00","大古姆市集","沿主街向东步行 · 约 8 分钟","一楼挑手作，二楼看装饰展。<b>11:00 离开。</b>","大古姆已公布 1 月 2、3 日的新年市集。先逛一楼本地设计和手作礼品，二楼看圣诞树与装饰展。优先轻便、好装箱的小件，11:00 离开。"),
+     stop("canteen","11:15–11:50","历史食堂","步行回酒店一楼","吃顿快餐，排队就带面包去车站。","取餐快的早午餐，选汤、炖肉或烘焙点心。若排队，带面包去车站，机场再补。"),
+     stop("hotel","12:00–12:10","取行李","","清点六人和行李，<b>12:10 离店。</b>路滑就 12:00 打车。","12:10 离店。拖箱步行约 15–20 分钟，路滑或箱子多改预叫两辆车，提前至 12:00 出发。"),
+     stop("rail","12:30 到站","市区火车站","拖箱步行 · 15–20 分钟","到 4 号郊区列车楼，<b>13:11 乘 №7113。</b>","认准 Алеутская 4 的郊区列车楼，在老站 2 号旁。过安检找 Кассы，未买票就现场买。看屏幕 Аэропорт Кневичи 和站台号，提前上车。",{detail:"普通单程票可当天或提前 10 天买，无指定座不保证六人连座。机场官网参考 185 ₽/人，以跨年后窗口票价为准。班次出发前再查。若停运或误车立刻叫两辆车，行程预留 60–90 分钟，风雪再加量。"}),
+     stop("airport","14:03 到机场","抵达机场","机场快线 · 52 分钟","走连廊进航站楼，核对国际出发柜台。","沿室内连廊进航站楼，距起飞约 5 小时。先核对国际出发柜台、吃饭和整理行李，柜台开放后办托运、出境及安检。"),
+     stop("airport","19:05 起飞","飞回北京","","KN878 起飞，预计北京时间 19:55 落地。","海参崴 19:05 → 北京 19:55（北京时间）。起飞时间和登机口以航司通知为准。"),
      alt("artShop","古姆替代","若元旦没买到插画，10:00 去这里；11:00 前往酒店方向返回。")
    ]}
 ];
@@ -241,7 +262,7 @@ const DAYS=[
 const $=id=>document.getElementById(id);
 const anchor=(href,text,cls="")=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const yandex=p=>"https://yandex.ru/maps/75/vladivostok/?text="+encodeURIComponent((p.key==="airport"?"":"Владивосток, ")+p.ru);
-const modes={2:["强风版 · 推荐","风弱路稳 · 两点版"],3:["City Walk 全程","仅六人会合后"]};
+const modes={2:["强风版 · 推荐","风弱路稳 · 两点版"],3:["市区漫步队","海豹队"]};
 const selected={2:0,3:0};
 let cur=0,visible=[];
 const phrases={
@@ -256,71 +277,151 @@ const refs={
   3:[["https://www.museumtof.ru/index.php/home/36-news/532-2026-12-20-23-20-21","潜艇假期公告"],[P.gun.url,"午炮报道"],["https://max.ru/id2540101550_gos/AaKlhSySTgA","美术馆寒假展"],[theatreURL,"剧院场次"],[railRules,"预售规定"]],
   4:[[marketURL,"手作市集排期"],[railRules,"铁路购票规则"],[trainURL,"机场时刻表"],["https://www.vl.ru/transport/aeroexpress","当地车次表"]]
 };
+const packing=[
+  ["docs","护照、机票和个人剧票","每人离线保存酒店地址、剧院地址和地图。"],
+  ["cash","卢布现金和小额钞票","潜艇博物馆只收现金，大背包留酒店。"],
+  ["warm","防风外套、防滑靴、帽子和手套","带面罩、暖贴和充电宝，手机贴身放。"],
+  ["meals","确认跨年晚餐和元旦六人桌","问 Supra 停单时间，问 Rakushka 整蟹库存和加工费。"],
+  ["car","确认包车、等候和返程","六名乘客、冬胎、暖气。元旦带路餐和保温水。"],
+  ["rail","买好 1 月 3 日的六张机场车票","市区队 2 日顺路买，或 3 日到站买。普通票不保证连座。"]
+];
+const storageKey="vladivostok-20261231:packing";
+const packed=new Set();
+let localOnly=false;
+try{
+  const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");
+  if(Array.isArray(saved))for(const [id] of packing)if(saved.includes(id))packed.add(id);
+}catch{localOnly=true}
+function updateProgress(){
+  $("progress").textContent=`${packed.size} / ${packing.length} · ${localOnly?"仅本次有效":"仅此设备"}`;
+}
+$("content").addEventListener("change",e=>{
+  const id=e.target.dataset.pack;
+  if(!id)return;
+  if(e.target.checked)packed.add(id);
+  else packed.delete(id);
+  try{localStorage.setItem(storageKey,JSON.stringify([...packed]))}
+  catch{localOnly=true}
+  updateProgress();
+});
+const lighthouse=`<svg class="coastline" viewBox="0 0 130 76" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <circle cx="71" cy="33" r="26" fill="#dcebec" stroke="none"/>
+  <path d="M2 64h126M16 70h22m10 2h16m25-2h23M12 56l12-7 14 5 16-12 20 14m-27 8 23-8 26 2 17 6"/>
+  <path d="M77 58l4-32h11l4 32zM78 26h17v-4H78zM81 22v-9h11v9m-14-9 8-6 9 6z" fill="#faf9f5"/>
+  <path d="M81 33h12l1 8H80z" fill="currentColor"/><path d="M86 7V3m0 14v2m0 39v-7m-26-33 15-1m23 0 17 1M20 24q6-1 9 4 3-5 9-4m4-11q4-1 6 3 2-4 6-3"/>
+</svg>`;
+const dayRoutes=["","机场 → 酒店 → Supra → 烟花","灯塔 → 老街 → 帝王蟹","分队游览 → 会合 → 看芭蕾","古姆市集 → 车站 → 机场"];
 function overviewContent(){
-  const highlights={
-    1:["坐机场快线进城，放下行李去 Supra。排队久就改吃附近的披萨，21:10 前离开餐厅。","18:48 末班车 · 21:30 到广场 · 22:00 烟花"],
-    2:["按强风预报，先取消海角徒步。路况允许就从岸上看灯塔，回城逛历史馆和百万街，晚上去 Rakushka。","09:30 酒店出发 · 15:30 前返店 · 18:00 晚餐"],
-    3:["市区队看列宁像、逛潜艇博物馆，正午到港口等礼炮；海豹队自行安排。下午会合吃饭，过金角桥看芭蕾。","16:10 酒店大堂集合 · 17:35 出发 · 19:00 开演"],
-    4:["退房后寄存行李，买巧克力、逛大古姆。11:00 往回走，吃完早午餐取行李。","12:10 离店 · 12:30 到站 · 13:11 火车去机场"]
-  };
-  return `<header class="hero"><div class="kicker">2026.12.31 — 2027.01.03　/　六人同行</div><h1>海参崴跨年 · 四天三夜</h1>
-    <p>海参崴比北京快 2 小时。集合、火车和演出都看海参崴当地时间。</p>
-    <p>三晚都住 ${anchor(yandex(HOTEL),HOTEL.name)}，集合认准酒店大堂。<br><span lang="ru">${HOTEL.ru}</span></p></header>
-    <h2 class="section-head">四天怎么走 <span class="caption">点开看当天路线和地址</span></h2>
-    ${DAYS.slice(1).map(d=>`<button class="day-link" style="--day:${d.color}" data-day="${d.id}"><b>${d.label}　${d.title}</b><span>${highlights[d.id][0]}</span><span class="milestones">${highlights[d.id][1]}</span></button>`).join("")}
-    <h2 class="section-head">六个人先确认这三件事</h2>
-    <ul class="card reminders">
-      <li><b>订餐</b>跨年夜先问 ${anchor("tel:"+P.supra.tel,"Supra")} 几点停止点餐。元旦晚餐联系 ${anchor("tel:"+P.crab.tel,"Rakushka")}（+7 984 197-86-21），确认六人桌、整只帝王蟹和含加工费的总价。</li>
-      <li><b>包车</b>确认能坐六名乘客，有冬胎和暖气，六小时含等候和回程。元旦 08:30 查${anchor(weatherURL,"天气预报")}，跟司机核对路况再定路线。结冰不走窄堤，不上冰面。</li>
-      <li><b>车票</b>1 月 2 日市区队路过车站时，顺手买六张次日 13:11 去机场的普通票。当天也能买，不保证连座。${anchor(trainURL,"核对机场快线时刻表")}</li>
-    </ul>
-    <div class="notice"><b>1 月 2 日分队后怎么会合？</b><br>15:30 两队在群里发位置。赶不上 16:10 酒店集合的，带好自己的票，最晚 18:15 直接到${anchor(yandex(P.theatre),"马林斯基剧院滨海舞台")}入口（<span lang="ru">Фастовская, 20</span>）。</div>
-    <h2 class="section-head">往返航班 <span class="caption">起降时间均为当地时间</span></h2>
-    <div class="info-grid">
-      <div class="info-card"><small>12/31 · CA811</small><strong>12:45 → 17:10</strong><br>北京 → 海参崴</div>
-      <div class="info-card"><small>1/3 · KN878</small><strong>19:05 → 19:55</strong><br>海参崴 → 北京</div>
-    </div>
-    <div class="notice"><b>错过火车就叫两辆车。</b> 进城错过 18:48 末班，直接去酒店。返程错过 13:11，直接去机场，不等 16:24 那班。车程预留 60–90 分钟，风雪天再多留时间。</div>
-    <h2 class="section-head">出门前看一眼</h2>
-    <ul class="card reminders">
-      <li><b>随身带</b>护照、卢布零钱、充电宝。潜艇博物馆只收现金，大背包留酒店。每人存好自己的剧票、酒店俄文地址和离线地图。</li>
-      <li><b>防风防滑</b>穿防风外套和防滑保暖靴，带帽子、手套、面罩和暖贴。包车日带热水和路餐，手机贴身放。</li>
-      <li><b>跨年安检</b>去中心广场前，把保温杯、液体和玻璃瓶罐留在酒店。提前约好走散后的会合点。</li>
-      <li><b>紧急求助</b>俄罗斯紧急电话 ${anchor("tel:112","112")}。六人分两辆车时，先在群里发同一个目的地和上车点。</li>
-    </ul>
-    <details><summary>纪念品 · 不必全挤在最后一天</summary><p>1 日福金街：设计师插画、灯塔或桥梁徽章。2 日若不坐缆车：顺路到大古姆先挑手作。3 日：本地巧克力、鸟乳糖和新年市集补货。别带鲜海产、肉制品等高风险食品回国，入境要求以海关为准。</p></details>`;
+  return `<header class="hero">${lighthouse}<div class="kicker">2026.12.31 — 2027.01.03</div>
+    <h1>海参崴跨年</h1><p>六人 · 四天三夜　海参崴比北京快 2 小时</p></header>
+    <section class="ticket" aria-label="航班和住宿">
+      <div class="flights">
+        <div>12/31 · CA811<b>12:45 → 17:10</b><span>北京 → 海参崴</span></div>
+        <div>1/3 · KN878<b>19:05 → 19:55</b><span>海参崴 → 北京</span></div>
+      </div>
+      <div class="hotel"><div><strong>${HOTEL.name} · 大堂集合</strong><small lang="ru">${HOTEL.ru}</small></div>${anchor(yandex(HOTEL),"导航")}</div>
+    </section>
+    <h2 class="section-head">四天行程 <span class="caption">均为当地时间 · 点开看详情</span></h2>
+    ${DAYS.slice(1).map(d=>`<button class="day-link" data-day="${d.id}"><b>${d.label}</b><span><strong>${dayRoutes[d.id]}</strong><small>${d.summary}</small></span></button>`).join("")}
+    <h2 class="section-head">别错过这几个时间</h2>
+    <div class="deadline"><b>12/31</b><span>18:48 末班进城，21:10 前离开餐厅。广场安检不带液体、保温杯和玻璃瓶。</span></div>
+    <div class="deadline"><b>1/1</b><span>08:30 查${anchor(weatherURL,"风力")}，强风不走海角。15:30 前包车返店。</span></div>
+    <div class="deadline"><b>1/2</b><span>15:30 两队报位置，16:10 酒店会合。迟归者 18:15 前直接到${anchor(yandex(P.theatre),"剧院入口")}。</span></div>
+    <div class="deadline"><b>1/3</b><span>12:10 离店。错过 13:11 就打车，不等 16:24。</span></div>
+    <h2 class="section-head">出行清单 <span class="caption" id="progress" aria-live="polite"></span></h2>
+    <ul class="checklist">${packing.map(([id,name,note])=>`<li><label><input type="checkbox" data-pack="${id}" ${packed.has(id)?"checked":""}><span>${name}<small>${note}</small></span></label></li>`).join("")}</ul>
+    <details class="fold"><summary>订餐电话、车票与紧急联系</summary>
+      <p>跨年夜 ${anchor("tel:"+P.supra.tel,"Supra · +7 423 202-99-60")}<br>元旦晚餐 ${anchor("tel:"+P.crab.tel,"Rakushka · +7 984 197-86-21")}</p>
+      <p>${anchor(trainURL,"机场快线时刻表")} · 错过计划车次，六人叫两辆车，统一上车点和目的地，预留 60–90 分钟。</p>
+      <p>进广场前约好走散后的会合点。俄罗斯紧急电话 ${anchor("tel:112","112")}。</p>
+    </details>
+    <details class="fold"><summary>纪念品在哪买？</summary><p>1 日福金街买插画和灯塔徽章；2 日若跳过缆车，顺路到古姆挑手作；3 日再买巧克力和鸟乳糖。别带鲜海产、肉制品等高风险食品回国，入境要求以海关为准。</p></details>
+    <div class="tools">${$("map-template").innerHTML}</div>`;
 }
+
 function dayExtras(id){
-  if(id===1)return `<details><summary>机场进城 · 全天发车时间</summary><p>07:40、08:41、09:40、10:40、11:28、12:30、14:05、15:42、17:48、18:48。落地后只有最后两班。窗口确认当天变动。</p></details>`;
-  if(id===2)return `<details open><summary>09:30–15:30 · 司机与装备</summary><p>按酒店接到送回共六小时，确认超时费、停车点、原地等候和车内供暖。08:30 看风、雪、路况；如桥面管制或司机提示危险，直接取消跨桥。</p><p>穿排汗内层、保暖中层、防风外套、防滑保暖靴，带防滑鞋套、帽子、面罩、手套、暖贴、保温水、路餐和充电宝。手机贴身保温，不走冰面、不靠崖边。紧急电话 112。</p><blockquote lang="ru">Нас шестеро. Выезд из отеля в 09:30, вернуться нужно до 15:30. При сильном ветре или гололёде на мыс Тобизина не идём.</blockquote></details>`;
-  if(id===3)return `<details><summary>为什么少了喷泉和壁画？</summary><p>它们都在酒店附近，已移到 1 日下午，避免从缆车折返赶剧院。若元旦没逛，今天可用它们替换缆车，或 3 日早餐后补看。</p></details>`;
-  return `<details open><summary>不强制预购 · 推荐 1 月 2 日顺手买</summary><p>普通单程票可当天或提前 10 天在郊区铁路窗口、自助机购买。写明 1 月 3 日及正确方向；无指定席票不锁座位，不要把早买票当作有连座。铁路咨询 +7 423 224-54-31。</p></details>`;
+  if(id===1)return `<details class="fold"><summary>机场进城 · 全天发车时间</summary><p>07:40、08:41、09:40、10:40、11:28、12:30、14:05、15:42、17:48、18:48。落地后只有最后两班。窗口确认当天变动。</p></details>`;
+  if(id===2)return `<details class="fold"><summary>09:30–15:30 · 司机与装备</summary><p>按酒店接到送回共六小时，确认超时费、停车点、原地等候和车内供暖。08:30 看风、雪、路况；如桥面管制或司机提示危险，直接取消跨桥。</p><p>穿排汗内层、保暖中层、防风外套、防滑保暖靴，带防滑鞋套、帽子、面罩、手套、暖贴、保温水、路餐和充电宝。手机贴身保温，不走冰面、不靠崖边。紧急电话 112。</p><blockquote lang="ru">Нас шестеро. Выезд из отеля в 09:30, вернуться нужно до 15:30. При сильном ветре или гололёде на мыс Тобизина не идём.</blockquote></details>`;
+  if(id===3)return `<details class="fold"><summary>为什么少了喷泉和壁画？</summary><p>它们都在酒店附近，已移到 1 日下午，避免从缆车折返赶剧院。若元旦没逛，今天可用它们替换缆车，或 3 日早餐后补看。</p></details>`;
+  return `<details class="fold"><summary>不强制预购 · 推荐 1 月 2 日顺手买</summary><p>普通单程票可当天或提前 10 天在郊区铁路窗口、自助机购买。写明 1 月 3 日及正确方向；无指定席票不锁座位，不要把早买票当作有连座。铁路咨询 +7 423 224-54-31。</p></details>`;
 }
-function locCard(p,i){
+const travelIcons={
+  walk:"M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 13l2-4 5-1 4 5 4 1M12 8l-2 7 5 2 2 5M10 15l-2 4-4 3",
+  car:"M4 10l2-6h12l2 6M3 10h18v8H3zM5 18v2m14-2v2M6 14h2m8 0h2",
+  train:"M5 4q0-2 7-2t7 2v12q0 2-2 2H7q-2 0-2-2zM5 10h14M12 3v7M8 14h1m6 0h1M8 18l-3 4m11-4 3 4"
+};
+function transfer(text){
+  if(!text)return "";
+  const kind=text.includes("快线")?"train":/包车|打车|车送|两辆车/.test(text)?"car":"walk";
+  return `<div class="via"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${travelIcons[kind]}"/></svg>${text}</div>`;
+}
+function locCard(p){
+  const i=visible.indexOf(p);
+  const time=p.time.match(/\d\d:\d\d/)?.[0]||"备选";
   const q=encodeURIComponent("海参崴 "+p.name.split(" · ")[0]);
-  const links=[anchor(yandex(p),"Yandex 地图","btn nav"),anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google","btn")];
+  const links=[anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google 地图","btn")];
   if(p.tel)links.push(anchor("tel:"+p.tel,"致电","btn"));
   if(p.url)links.push(anchor(p.url,"详情 / 来源","btn"));
   if(p.type==="food")links.push(anchor("https://m.dianping.com/searchshop?keyword="+q,"点评搜索","btn"),anchor("https://www.xiaohongshu.com/search_result?keyword="+q,"小红书搜索","btn"));
-  return `<article class="tl-item" id="stop-${i}"><span class="tl-dot">${i+1}</span>
-    <div class="card"><div class="line"><span class="time">${p.time==="—"?"备选":p.time}</span><span class="caption">${p.mode}</span></div>
-    <h3 class="name">${p.name}</h3><div class="ru" lang="ru">${p.ru}</div><p class="desc">${p.desc}</p>
-    ${p.detail?`<details><summary>注意事项</summary><p>${p.detail}</p></details>`:""}
-    <div class="links">${links.join("")}</div></div></article>`;
+  return `${i>0?transfer(p.via):""}<article class="tl-item" id="stop-${i}">
+    <span class="time">${time}</span><span class="tl-dot">${i+1}</span>
+    <details>
+      <summary><span class="stop-name">${p.title}</span><span class="stop-note">${p.brief}</span></summary>
+      <div class="more"><strong>${p.time==="—"?"":p.time+" · "}${p.name}</strong>
+        <div class="ru" lang="ru">${p.ru}</div><p>${p.desc}</p>${p.detail?`<p>${p.detail}</p>`:""}
+        <div class="links">${links.join("")}</div>
+      </div>
+    </details>
+    <a class="nav" href="${yandex(p)}" aria-label="导航到${p.name}" target="_blank" rel="noopener noreferrer">导航</a>
+  </article>`;
+}
+function timeline(stops,title=""){
+  return `${title?`<h2 class="group-title">${title}</h2>`:""}<div class="timeline">${stops.map(locCard).join("")}</div>`;
+}
+function mainRoute(id,stops){
+  if(id===2){
+    const n=selected[2]?coast.length:sheltered.length;
+    return timeline(stops.slice(0,n),"09:30–15:30 · 六小时包车")+
+      timeline(stops.slice(n),"16:00 起 · 老街与晚餐");
+  }
+  if(id===3){
+    const team=selected[3]?
+      `<h2 class="group-title">海豹队 · 白天自行安排</h2><p>若赶不上酒店集合，18:15 前直接到${anchor(yandex(P.theatre),"剧院入口")}（Фастовская, 20）。</p>`:
+      timeline(stops.filter(p=>!p.joint),"市区队 · 步行与午炮");
+    return team+timeline(stops.filter(p=>p.joint),"六人会合 · 晚餐与《胡桃夹子》");
+  }
+  return timeline(stops);
+}
+function dayBrief(id){
+  if(id===1)return `<div class="ticket"><strong>机场 → 市区</strong>　<span class="caption">落地后剩两班</span>
+    <div class="rail-times"><div>№7217 · 赶上就坐<b>17:48 → 18:40</b></div><div>№7219 · 末班<b>18:48 → 19:40</b></div></div>
+    <span>错过末班，六人叫两辆车直达酒店。</span></div>`;
+  if(id===2)return `<div class="alert">${selected[2]?
+    "<b>仅限风弱、桥路开放、步道无冰且向导确认安全。</b>11:40 原路折返，14:45 离开灯塔。":
+    "<b>强风预报，不走海角。</b>08:30 和司机核对路况。防滑靴、面罩、热水和路餐带齐。"}</div>`;
+  if(id===3)return `<div class="alert">两队 <b>15:30 报位置，16:10 酒店大堂集合。</b> 每人保存自己的剧票。</div>`;
+  return `<div class="alert"><b>12:10 离店，13:11 发车。</b>误车就打车去机场，不等下一班。</div>`;
 }
 function renderDay(d){
-  const buttons=modes[d.id]?.map((s,i)=>`<button data-mode="${i}" aria-pressed="${selected[d.id]===i}" class="${selected[d.id]===i?"active":""}">${s}</button>`).join("");
-  const [title,ru]=phrases[d.id];
-  const split=visible.findIndex(p=>p.time==="—");
-  return `<header class="hero"><div class="kicker">${d.date}　/　当地时间</div><h1>${d.title}</h1><p>${d.summary}</p></header>
-    <div class="notice">${d.caution}</div>
-    ${buttons?`<div class="switch">${buttons}</div>`:""}
-    ${dayExtras(d.id)}
-    <details><summary>${title}</summary><blockquote lang="ru">${ru}</blockquote></details>
-    ${d.id===3&&!selected[3]?`<details><summary>${phrases[4][0]}</summary><blockquote lang="ru">${phrases[4][1]}</blockquote></details>`:""}
-    <div class="timeline">${visible.map((p,i)=>(i===split?'<h2 class="section-head">附近备选</h2>':"")+locCard(p,i)).join("")}</div>
-    <h2 class="section-head">核对信息</h2><div class="refs">${refs[d.id].map(([href,text])=>anchor(href,text)).join("")}</div>`;
+  const id=d.id;
+  const buttons=modes[id]?.map((s,i)=>`<button data-mode="${i}" aria-pressed="${selected[id]===i}" class="${selected[id]===i?"active":""}">${s}</button>`).join("");
+  const planned=visible.filter(p=>p.time!=="—"),backups=visible.filter(p=>p.time==="—");
+  const phraseIds=id===3&&!selected[3]?[3,4]:[id];
+  const routeText=id===2&&selected[2]?"海角 → 灯塔 → 老街 → 帝王蟹":dayRoutes[id];
+  return `<header class="hero"><div class="kicker">${d.date}　/　当地时间</div><h1>${d.title}</h1><p>${routeText}</p></header>
+    ${buttons?`<div class="switch">${buttons}</div>`:""}${dayBrief(id)}
+    <div class="tools">${$("map-template").innerHTML}
+      <details><summary>常用俄语</summary>${phraseIds.map(n=>`<p class="caption">${phrases[n][0]}</p><blockquote lang="ru">${phrases[n][1]}</blockquote>`).join("")}</details>
+    </div>
+    ${id===2?dayExtras(id):""}
+    ${mainRoute(id,planned)}
+    ${backups.length?`<details class="fold"><summary>备选地点 · ${backups.length} 处</summary>${timeline(backups)}</details>`:""}
+    ${id===2?"":dayExtras(id)}
+    <details class="fold"><summary>当天提醒与信息来源</summary><p>${d.caution}</p>
+      <div class="refs">${refs[id].map(([href,text])=>anchor(href,text)).join("")}</div>
+    </details>`;
 }
+
 // Each plate has a 360-unit drawing grid. Enlarge the centre and separate distant
 // legs rather than shrinking the street labels to fit the airport or island.
 const ink="#16364c",sea="#286579",home="#aa4319";
@@ -470,7 +571,7 @@ function draw(){
   $("atlas").style.setProperty("--day",DAYS[cur].color);
   $("map-title").textContent=titles[cur];
   $("map").innerHTML=[overviewMap,()=>airportMap(false),()=>charterMap(selected[2]),()=>theatreMap(selected[3]),()=>airportMap(true)][cur]();
-  $("map-note").innerHTML=`<strong>${tips[cur]}</strong>${cur?"编号对应行程卡，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例，实际走法请用卡片导航。`;
+  $("map-note").innerHTML=`<strong>${tips[cur]}</strong>${cur?"编号对应时间轴，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例，实际走法请用各站导航。`;
 }
 function go(id){
   cur=id;
@@ -483,11 +584,11 @@ function go(id){
     b.classList.toggle("active",active);
     b.setAttribute("aria-pressed",String(active));
   });
-  $("content").classList.toggle("overview",id===0);
   $("content").style.setProperty("--day",d.color);
   $("content").innerHTML=(id?renderDay(d):overviewContent())+
-    '<p class="foot">核对于 2026.12.30 · 交通用时为预留，餐厅未代订。节日营业及天气请当天复核。餐饮依据官网与本地资料，点评及小红书为自行检索入口。</p>';
+    '<p class="foot">2026.12.30 核对 · 车程为预估，餐厅未代订。天气、班次与节日营业请当天确认。</p>';
   draw();
+  if(!id)updateProgress();
   window.scrollTo(0,0);
 }
 $("tabs").innerHTML=DAYS.map(d=>`<button class="tab" data-day="${d.id}">${d.label}<small>${d.short}</small></button>`).join("");
