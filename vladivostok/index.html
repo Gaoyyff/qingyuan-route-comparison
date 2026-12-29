@@ -56,6 +56,12 @@ h1{font-size:clamp(23px,4vw,30px);line-height:1.3;margin:6px 0}
 .day-link{display:block;text-align:left;width:100%;margin:8px 0;border-left:4px solid var(--day)}
 .day-link b{display:block;font-size:16px}
 .day-link span,.desc,details p,.route-bar{color:var(--text-secondary);font-size:14px}
+.day-link .milestones{display:block;color:var(--day);font-weight:650;margin-top:5px;text-wrap:balance}
+.reminders{list-style:none;font-size:14px}
+.reminders li+li{margin-top:10px;padding-top:10px;border-top:1px solid var(--separator)}
+.reminders b{color:var(--accent);margin-right:6px}
+.overview .hero p+p{margin-top:10px}
+.overview .hero a{font-weight:650}
 .route-bar{padding:12px 0 0}
 .notice{background:#fff1df;color:#703612;border-radius:var(--radius-md);margin:12px 0;padding:13px 15px;font-size:14px}
 .notice a{color:inherit}
@@ -81,6 +87,10 @@ blockquote{background:var(--bg-secondary);padding:10px 12px;border-radius:9px;ma
 @media(max-width:820px){
  .layout{display:block;padding:12px;max-width:660px}
  .atlas{position:relative;top:auto;margin-bottom:12px}
+ .layout:has(.overview){display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ .layout:has(.overview) .atlas{order:1}
+ .overview{padding-bottom:0}
+ .overview .foot{margin-bottom:0}
  .tab{flex:1;max-width:90px;padding:6px 2px;font-size:13px}
  .hero{padding:17px}.card,.info-card{padding:13px}
 }
@@ -247,20 +257,37 @@ const refs={
   4:[[marketURL,"手作市集排期"],[railRules,"铁路购票规则"],[trainURL,"机场时刻表"],["https://www.vl.ru/transport/aeroexpress","当地车次表"]]
 };
 function overviewContent(){
-  return `<header class="hero"><div class="kicker">VLADIVOSTOK　/　2026 → 2027</div><h1>海参崴的四天三夜</h1>
-    <p>六人同行 · 12 月 31 日至 1 月 3 日<br>海参崴比北京快 2 小时，航班两端各用当地时间。</p></header>
-    <div class="notice"><b>元旦不建议走海角。</b> 预报强风和路面结冰。提前与司机约好改线，早上再看 ${anchor(weatherURL,"本地天气")}。两点版保留折返时间。</div>
+  const highlights={
+    1:["坐机场快线进城，放下行李去 Supra。排队久就改吃附近的披萨，21:10 前离开餐厅。","18:48 末班车 · 21:30 到广场 · 22:00 烟花"],
+    2:["按强风预报，先取消海角徒步。路况允许就从岸上看灯塔，回城逛历史馆和百万街，晚上去 Rakushka。","09:30 酒店出发 · 15:30 前返店 · 18:00 晚餐"],
+    3:["市区队看列宁像、逛潜艇博物馆，正午到港口等礼炮；海豹队自行安排。下午会合吃饭，过金角桥看芭蕾。","16:10 酒店大堂集合 · 17:35 出发 · 19:00 开演"],
+    4:["退房后寄存行李，买巧克力、逛大古姆。11:00 往回走，吃完早午餐取行李。","12:10 离店 · 12:30 到站 · 13:11 火车去机场"]
+  };
+  return `<header class="hero"><div class="kicker">2026.12.31 — 2027.01.03　/　六人同行</div><h1>海参崴跨年 · 四天三夜</h1>
+    <p>海参崴比北京快 2 小时。集合、火车和演出都看海参崴当地时间。</p>
+    <p>三晚都住 ${anchor(yandex(HOTEL),HOTEL.name)}，集合认准酒店大堂。<br><span lang="ru">${HOTEL.ru}</span></p></header>
+    <h2 class="section-head">四天怎么走 <span class="caption">点开看当天路线和地址</span></h2>
+    ${DAYS.slice(1).map(d=>`<button class="day-link" style="--day:${d.color}" data-day="${d.id}"><b>${d.label}　${d.title}</b><span>${highlights[d.id][0]}</span><span class="milestones">${highlights[d.id][1]}</span></button>`).join("")}
+    <h2 class="section-head">六个人先确认这三件事</h2>
+    <ul class="card reminders">
+      <li><b>订餐</b>跨年夜先问 ${anchor("tel:"+P.supra.tel,"Supra")} 几点停止点餐。元旦晚餐联系 ${anchor("tel:"+P.crab.tel,"Rakushka")}（+7 984 197-86-21），确认六人桌、整只帝王蟹和含加工费的总价。</li>
+      <li><b>包车</b>确认能坐六名乘客，有冬胎和暖气，六小时含等候和回程。元旦 08:30 查${anchor(weatherURL,"天气预报")}，跟司机核对路况再定路线。结冰不走窄堤，不上冰面。</li>
+      <li><b>车票</b>1 月 2 日市区队路过车站时，顺手买六张次日 13:11 去机场的普通票。当天也能买，不保证连座。${anchor(trainURL,"核对机场快线时刻表")}</li>
+    </ul>
+    <div class="notice"><b>1 月 2 日分队后怎么会合？</b><br>15:30 两队在群里发位置。赶不上 16:10 酒店集合的，带好自己的票，最晚 18:15 直接到${anchor(yandex(P.theatre),"马林斯基剧院滨海舞台")}入口（<span lang="ru">Фастовская, 20</span>）。</div>
+    <h2 class="section-head">往返航班 <span class="caption">起降时间均为当地时间</span></h2>
     <div class="info-grid">
-      <div class="info-card"><small>三晚住同一处</small><strong>${anchor(yandex(HOTEL),"凡尔赛酒店")}</strong><br>Светланская, 10</div>
-      <div class="info-card"><small>现在联系 · 1/1 晚餐</small><strong>${anchor("tel:+79841978621","Rakushka")}</strong><br>+7 984 197-86-21</div>
-      <div class="info-card"><small>去程 · CA811</small><strong>12:45 → 17:10</strong><br>北京 → 海参崴</div>
-      <div class="info-card"><small>回程 · KN878</small><strong>19:05 → 19:55</strong><br>海参崴 → 北京</div>
+      <div class="info-card"><small>12/31 · CA811</small><strong>12:45 → 17:10</strong><br>北京 → 海参崴</div>
+      <div class="info-card"><small>1/3 · KN878</small><strong>19:05 → 19:55</strong><br>海参崴 → 北京</div>
     </div>
-    <h2 class="section-head">选一天看路线和俄文地址</h2>
-    ${DAYS.slice(1).map(d=>`<button class="day-link" style="--day:${d.color}" data-day="${d.id}"><b>${d.label}　${d.title}</b><span>${d.summary}</span></button>`).join("")}
-    <h2 class="section-head">出发前分工</h2>
-    <div class="card"><p class="desc">一人联系餐厅，确认 12/31 厨房停单、1/1 六人桌和整蟹；一人确认包车能坐六位乘客、有冬胎、含等候和返程；一人保管火车票，剧票每人自存。1/2 市区队可代买次日机场票。</p></div>
-    <details open><summary>付款与离线准备</summary><p>备卢布现金和小额钞票。潜艇只收现金；不要只依赖境外发行的银行卡或国内扫码支付。整蟹先问总价，六人打车按两辆车或足够大的商务车安排。</p><p>保存本页后，路线图、俄文地址和行程都能离线看。导航和商家链接需要网络，出发前另下载海参崴离线地图。</p></details>
+    <div class="notice"><b>错过火车就叫两辆车。</b> 进城错过 18:48 末班，直接去酒店。返程错过 13:11，直接去机场，不等 16:24 那班。车程预留 60–90 分钟，风雪天再多留时间。</div>
+    <h2 class="section-head">出门前看一眼</h2>
+    <ul class="card reminders">
+      <li><b>随身带</b>护照、卢布零钱、充电宝。潜艇博物馆只收现金，大背包留酒店。每人存好自己的剧票、酒店俄文地址和离线地图。</li>
+      <li><b>防风防滑</b>穿防风外套和防滑保暖靴，带帽子、手套、面罩和暖贴。包车日带热水和路餐，手机贴身放。</li>
+      <li><b>跨年安检</b>去中心广场前，把保温杯、液体和玻璃瓶罐留在酒店。提前约好走散后的会合点。</li>
+      <li><b>紧急求助</b>俄罗斯紧急电话 ${anchor("tel:112","112")}。六人分两辆车时，先在群里发同一个目的地和上车点。</li>
+    </ul>
     <details><summary>纪念品 · 不必全挤在最后一天</summary><p>1 日福金街：设计师插画、灯塔或桥梁徽章。2 日若不坐缆车：顺路到大古姆先挑手作。3 日：本地巧克力、鸟乳糖和新年市集补货。别带鲜海产、肉制品等高风险食品回国，入境要求以海关为准。</p></details>`;
 }
 function dayExtras(id){
@@ -456,6 +483,7 @@ function go(id){
     b.classList.toggle("active",active);
     b.setAttribute("aria-pressed",String(active));
   });
+  $("content").classList.toggle("overview",id===0);
   $("content").style.setProperty("--day",d.color);
   $("content").innerHTML=(id?renderDay(d):overviewContent())+
     '<p class="foot">核对于 2026.12.30 · 交通用时为预留，餐厅未代订。节日营业及天气请当天复核。餐饮依据官网与本地资料，点评及小红书为自行检索入口。</p>';
