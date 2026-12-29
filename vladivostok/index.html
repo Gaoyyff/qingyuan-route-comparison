@@ -93,6 +93,13 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 .tl-item details[open] .stop-art img{height:auto}
 .tl-item details[open]:has(.stop-art) .more{margin-top:0;border-radius:0 0 12px 12px}
 .nav{grid-column:4;grid-row:1;position:relative;padding:6px 9px;min-height:34px}
+.choice{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;margin-left:calc(var(--axis) + 19px);border-top:1px solid var(--separator);position:relative}
+.choice details{grid-area:1/1/2/-1;min-width:0}
+.choice summary{padding:6px 58px 6px 0;gap:6px;font-size:15px;overflow-wrap:anywhere}
+.choice small{font-size:12px;color:var(--day);background:var(--mist);padding:2px 5px;border-radius:5px;flex:none}
+.choice .nav{grid-column:2;margin-top:5px}
+.choice .more{margin:0 0 8px}
+.choice img{width:100%;display:block;border-radius:8px;margin-bottom:8px}
 .via{display:flex;gap:6px;align-items:center;margin:3px 0 3px calc(var(--axis) + 19px);font-size:14px;min-height:27px}
 .via .icon{color:var(--accent)}
 .more,blockquote{font-size:15px;margin-top:10px;padding:12px;background:#fff;border-radius:12px;user-select:text}
@@ -225,7 +232,7 @@ const P={
 function stop(key,time,title,via,brief,desc,extra={}){
   return {...P[key],key,time,title,via,brief,desc,...extra};
 }
-const alt=(key,brief,desc)=>stop(key,"—",P[key].name.split(" · ")[0],"",brief,desc);
+const alt=(key,title,desc)=>({...P[key],key,title,desc});
 const coast=[
   stop("hotel","09:30","酒店出发","","先往俄罗斯岛，回程再看灯塔。","先走耗时最不确定、离酒店最远的俄罗斯岛，回程再看离城近、能缩短的灯塔。过金角桥、俄罗斯岛大桥，预留 50–65 分钟。"),
   stop("trail","10:20–13:00","托比津海角","包车过桥 · 50–65 分钟","<b>11:40 最迟折返，13:00 回车。</b>有冰或风大立即撤回。","从大学大道柏油路尽头到卡尔平斯基湾约 15 分钟，再到海角单程约 2.5 公里。六人只走安全段，不以走到尖端为目标。11:40 最迟原路折返，出发晚也不顺延；13:00 全员回车。",{detail:"请司机发实际合法下车点并在原地等候。图中仅标海角方向，不标步道。林道结冰、能见度差、风力增大、队友手脚麻木均立即返回。不靠崖边，不下礁石，不喂狐狸。"}),
@@ -253,8 +260,6 @@ const DAYS=[
      stop("supra","20:20–21:10","Supra 中心店","步行 · 5–10 分钟","吃汤包和芝士面包。没位改披萨，<b>21:10 前离店。</b>","只在确认厨房仍接单、可以立即入座时吃。推荐格鲁吉亚汤包 хинкали 和船形芝士面包 хачапури。末班到城不跨区等位，必要时直接在酒店附近吃披萨。",{detail:"2024 年跨年夜曾 21:00 打烊，不能套作本年营业时间。赶上前一班车则约 19:20 就能吃，21:10 前结账。"}),
      stop("square","21:30–22:15","中心广场 · 新年集市","向东步行 · 15–20 分钟","先安检、找好看烟花的位置。早到就去圣诞树旁逛逛，<b>22:00 看烟花。</b>","进场前约好走散后的会合点，不带液体、保温杯或玻璃瓶罐。20 米圣诞树旁有冰场和手作区「Город мастеров」。摊位还开着的话，试试热姜茶和俄式薄饼，不排长队。",{detail:"新年小镇计划开放至 1 月 31 日。跨年夜延长至次日 02:00 的是冰场，不代表市集摊位也营业到凌晨。零点是大屏致辞，不假定还有一场烟花。",note:4}),
      stop("hotel","22:20 后","回酒店","步行 · 10–15 分钟","散场后避开人流，准备明天的热水和路餐。","沿 Светланская 步行回酒店，避开拥挤路段。确认次日包车改线、准备热水和路餐。"),
-     alt("romani","第一备选 · 仅限早到","离开市中心，单程打车预留 15–25 分钟。只有赶上 17:48、已确认六人桌且能在 20:40 前离店才考虑。"),
-     alt("pizza","第二备选 · 末班时优先","酒店步行约 2–5 分钟。2ГИС 现名为意大利披萨店，按 9 号门牌找。问能否外带，在酒店吃完再去广场。")
    ]},
   {id:2,label:"1/1",short:"包车",date:"1 月 1 日 · 周五",color:"#17675e",title:"六小时包车与帝王蟹",
    summary:"09:30 包车 · 18:00 Rakushka",
@@ -265,7 +270,6 @@ const DAYS=[
      stop("mural","16:40–16:55","百万街壁画","步行 · 5–10 分钟","看老街院落和舞龙壁画，路滑就回酒店。","到 Семёновская 1д 的公共院落看老居民与舞龙壁画，再看 3 号老阳台。只走开放通道。风大或结冰就回酒店，3 日上午再来。"),
      stop("dad","17:05–17:30","D.A.D 甜品","步行回福金街 · 约 10 分钟","顺路尝薰衣草芝士蛋糕。排队就跳过，<b>17:30 前离店。</b>","回到福金街往东走，找 14 号一楼。六人分两三块尝味道，留胃口吃蟹。笔记里芝士蛋糕 480 ₽/块、蓝莓卡仕达 400 ₽/块，按当天价签点单。元旦营业未确认，没开就直接去餐厅。",{note:6}),
      stop("crab","18:00–20:00","Rakushka","步行 · 10–15 分钟","先确认六人桌和整蟹，称重问清含加工费总价。","从福金街往南走到 Алеутская 21；若从酒店出发，步行约 5–10 分钟。订桌时单独问整只堪察加帝王蟹，不把蟹肉菜当作有活整蟹。先称重核总价，再加扇贝、青口和热汤。",{detail:"笔记里第二次到店才吃到整蟹，当时 4,500 ₽/公斤，并非元旦报价。若按 100 克计价，整蟹费用 = 公斤数 × 10 × 每百克单价，另问加工和服务费。若改吃蟹腿，确认价格按带壳还是净重。",note:1}),
-     alt("ocean","备选 · 先电话确认","若 Rakushka 不营业或无蟹，再问这家是否有整蟹及六人桌。确认后用两辆车，市区预留 15–25 分钟。")
    ]},
   {id:3,label:"1/2",short:"看剧",date:"1 月 2 日 · 周六",color:"#694d86",title:"正午炮与《胡桃夹子》",
    summary:"16:10 酒店集合 · 19:00 开演",
@@ -287,14 +291,12 @@ const DAYS=[
      stop("theatre","17:35 出发","出发去剧院","","两辆车都要出发，目的地选滨海舞台。","17:15 左右叫车，17:35 前两辆车都开出，预留 25–40 分钟。道路结冰提前走。导航 Фастовская, 20，不要选圣彼得堡本院。",{joint:true}),
      stop("theatre","18:15 到场","马林斯基剧院","打车过金角桥 · 25–40 分钟","入口会合，寄外套。19:00《胡桃夹子》，约 21:10 散场。","在大剧场入口会合，安检、寄外套、找座。核对票面 19:00 场；官网时长 2 小时 10 分钟，含一次中场休息。",{joint:true}),
      stop("hotel","21:25 后","回酒店","散场后打两辆车 · 25–40 分钟","统一上车点，回去后分好行李和车票。","取衣后在同一上车点集合，返店预留 25–40 分钟。晚上分好行李，把火车票和护照单独放好。",{joint:true}),
-     alt("lunch","午餐备选","古姆后院的披萨简餐；如果下午太冷，可提前逛古姆再去美术馆。"),
-     {...alt("canteen","晚餐备选","就在集合点同一门牌。先吃热汤、肉饼和土豆泥，队员分批到也能分批取餐。17:35 发车时间不变。"),joint:true}
    ]},
   {id:4,label:"1/3",short:"返程",date:"1 月 3 日 · 周日",color:"#76532a",title:"新年市集与机场快线",
    summary:"13:11 火车 · 19:05 起飞",
    caution:"下一班 16:24 发、17:16 才到，距起飞只剩 109 分钟。错过 13:11 就直接叫两辆车，不等下一班。",
    locations:[
-     stop("hotel","08:30–09:15","退房寄存","","吃早餐，行李放前台。插画店和古姆二选一。","行李先留前台，确认取件方式。昨天没逛到壁画可先去看 15 分钟；若要补插画店，10:00 去店里，和古姆二选一。"),
+     stop("hotel","08:30–09:15","退房寄存","","吃早餐，行李放前台。市集、插画店、超市只选一处。","行李先留前台，确认取件方式。昨天没逛到壁画可先去看 15 分钟。10:00 开始采购，11:00 返店。"),
      stop("choco","09:30–09:55","巧克力店","步行 · 5–10 分钟","挑本地巧克力和鸟乳糖，没开门就跳过。","原包装的本地巧克力适合分同事；想尝当地特色就找 Приморские 鸟乳糖，检查保质期与储存要求。常规 09:00 起，节日不开门不要等。"),
      stop("gum","10:00–11:00","大古姆市集","沿主街向东步行 · 约 8 分钟","一楼挑手作，二楼看装饰展。<b>11:00 离开。</b>","大古姆已公布 1 月 2、3 日的新年市集。先逛一楼本地设计和手作礼品，二楼看圣诞树与装饰展。优先轻便、好装箱的小件，11:00 离开。"),
      stop("canteen","11:15–11:50","历史食堂","步行回酒店一楼","吃顿快餐，排队就带面包去车站。","取餐快的早午餐，选汤、炖肉或烘焙点心。若排队，带面包去车站，机场再补。"),
@@ -302,7 +304,6 @@ const DAYS=[
      stop("rail","12:30 到站","市区火车站","拖箱步行 · 15–20 分钟","到 4 号郊区列车楼，<b>13:11 乘 №7113。</b>","认准 Алеутская 4 的郊区列车楼，在老站 2 号旁。过安检找 Кассы，未买票就现场买。看屏幕 Аэропорт Кневичи 和站台号，提前上车。",{detail:"普通单程票可当天或提前 10 天买，无指定座不保证六人连座。机场官网参考 185 ₽/人，以跨年后窗口票价为准。班次出发前再查。若停运或误车立刻叫两辆车，行程预留 60–90 分钟，风雪再加量。"}),
      stop("airport","14:03 到机场","抵达机场","机场快线 · 52 分钟","走连廊进航站楼，核对国际出发柜台。","沿室内连廊进航站楼，距起飞约 5 小时。先核对国际出发柜台、吃饭和整理行李，柜台开放后办托运、出境及安检。"),
      stop("airport","19:05 起飞","飞回北京","","KN878 起飞，预计北京时间 19:55 落地。","海参崴 19:05 → 北京 19:55（北京时间）。起飞时间和登机口以航司通知为准。"),
-     alt("artShop","古姆替代","若元旦没买到插画，10:00 去这里；11:00 前往酒店方向返回。")
    ]}
 ];
 
@@ -318,28 +319,33 @@ const notes={
 };
 function noteLink(n){
   const [id,title]=notes[n];
-  return anchor("https://www.xiaohongshu.com/explore/"+id,`小红书 ${n} · ${title}`,"btn");
+  return anchor("https://www.xiaohongshu.com/explore/"+id,`参考 · ${title}`,"btn");
 }
-const extraOptions={
-  1:[
-    {name:"Studio · 酒店同街",ru:"Студио, Светланская, 18а",note:1,desc:"Supra 排队时，可沿去广场的方向问这家。只在能立即入座、快速上汤和主食时吃，仍要 21:10 前离店。"}
+const alternatives={
+  supra:[
+    alt("romani","Supra Romani · 早到再去","离开市中心，单程打车预留 15–25 分钟。只有赶上 17:48、已确认六人桌且能在 20:40 前离店才考虑。"),
+    alt("pizza","Pizzaiolo · 赶时间选这家","酒店步行约 2–5 分钟。2ГИС 现名为意大利披萨店，按 9 号门牌找。问能否外带，在酒店吃完再去广场。"),
+    {name:"Studio · 去广场顺路",ru:"Студио, Светланская, 18а",type:"food",tel:"+74232552222",note:1,desc:"Supra 排队时，可沿去广场的方向问这家。只在能立即入座、快速上汤和主食时吃，仍要 21:10 前离店。"}
   ],
-  2:[
-    {name:"Ностальгия · 俄餐和整蟹",ru:"Ностальгия, 1-я Морская, 6/25",note:6,desc:"Rakushka 无蟹时再问这家。可点罗宋汤，笔记里的整蟹是 4,200 ₽/公斤，先电话确认六人桌和当日价格。",tel:"+79941077977"},
-    {name:"Chinoaru · 百万街餐吧",ru:"Chinoaru, Семёновская, 3а",note:1,desc:"20:00 晚餐后还有精神再去，适合看中式装饰、喝杯鸡尾酒。先问元旦营业和六人位，路滑就回酒店。",tel:"+74232061718"}
+  crab:[
+    alt("ocean","第五海洋 · 海鲜","若 Rakushka 不营业或无蟹，再问这家是否有整蟹及六人桌。确认后用两辆车，市区预留 15–25 分钟。"),
+    {name:"Ностальгия · 俄餐和整蟹",ru:"Ностальгия, 1-я Морская, 6/25",type:"food",note:6,desc:"Rakushka 无蟹时再问这家。可点罗宋汤，整蟹历史参考价 4,200 ₽/公斤，先电话确认六人桌和当日价格。",tel:"+79941077977"},
+    {name:"Chinoaru · 饭后小酌",ru:"Chinoaru, Семёновская, 3а",type:"food",note:1,desc:"20:00 晚餐后还有精神再去百万街，适合看中式装饰、喝杯鸡尾酒。先问元旦营业和六人位，路滑就回酒店。",tel:"+74232061718"}
   ],
-  3:[
-    {name:"Осиё · 剧院旁烤串",ru:"Осиё, Пихтовая, 10",note:1,desc:"只作散场后加餐，先问厨房是否接单。离剧院步行约 5 分钟，烤串分量大。路面结冰就直接坐车返店。"}
+  pie:[
+    alt("lunch","古姆后院披萨","午餐等位超过 15 分钟就来这里吃披萨。如果下午太冷，可提前逛古姆再去美术馆。")
   ],
-  4:[
+  tiama:[
+    alt("canteen","酒店一楼历史食堂","就在集合点同一门牌。先吃热汤、肉饼和土豆泥，队员分批到也能分批取餐。17:35 发车时间不变。")
+  ],
+  theatre:[
+    {name:"Осиё · 散场后吃烤串",ru:"Осиё, Пихтовая, 10",type:"food",tel:"+79960867711",note:1,desc:"只作散场后加餐，先问厨房是否接单。离剧院步行约 5 分钟，烤串分量大。路面结冰就直接坐车返店。"}
+  ],
+  gum:[
+    alt("artShop","福金街插画店","若元旦没买到插画，10:00 去这里；11:00 前往酒店方向返回。"),
     {name:"Clover House · 地下一层超市",ru:"Самбери, Семёновская, 15",note:2,desc:"想买红茶、巧克力，10:00 用这里替换大古姆，不连逛。Самбери 可能缺货，没货不再绕路，11:00 前往酒店走。"}
   ]
 };
-function optionCard(p){
-  return `<article class="more"><strong>${p.name}</strong><div class="ru" lang="ru">${p.ru}</div>
-    <p>${p.desc}</p><div class="links">${anchor(directions(p),"导航","btn")}
-    ${p.tel?anchor("tel:"+p.tel,"致电","btn"):""}${noteLink(p.note)}</div></article>`;
-}
 function directions(p){
   const city=p.key==="airport"?"":", Владивосток";
   const destination=encodeURIComponent(p.ru+city+", Приморский край");
@@ -438,16 +444,33 @@ function transfer(text){
   const kind=text.includes("快线")?"train":/包车|打车|车送|两辆车/.test(text)?"car":"walk";
   return `<div class="via"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${travelIcons[kind]}"/></svg>${text}</div>`;
 }
-function locCard(p){
-  const i=visible.indexOf(p);
-  const time=p.time.match(/\d\d:\d\d/)?.[0]||"备选";
-  const art=illustrations[p.key];
+function placeDetails(p){
   const q=encodeURIComponent("海参崴 "+p.name.split(" · ")[0]);
   const links=[anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google 地图","btn")];
   if(p.tel)links.push(anchor("tel:"+p.tel,"致电","btn"));
   if(p.url)links.push(anchor(p.url,"详情 / 来源","btn"));
   if(p.note)links.push(noteLink(p.note));
   if(p.type==="food")links.push(anchor("https://m.dianping.com/searchshop?keyword="+q,"点评搜索","btn"),anchor("https://www.xiaohongshu.com/search_result?keyword="+q,"小红书搜索","btn"));
+  return `<strong>${p.time?p.time+" · ":""}${p.name}</strong>
+    <div class="ru" lang="ru">${p.ru}</div><p>${p.desc}</p>${p.detail?`<p>${p.detail}</p>`:""}
+    <div class="links">${links.join("")}</div>`;
+}
+function navButton(p){
+  return `<a class="nav" href="${directions(p)}" aria-label="导航到${p.name}" target="_blank" rel="noopener noreferrer">导航</a>`;
+}
+function choiceCard(p){
+  const art=illustrations[p.key];
+  return `<aside class="choice"><details>
+    <summary><small>备选</small>${p.title||p.name}</summary>
+    <div class="more">${art?`<img src="${art.src}" alt="${art.alt}" loading="lazy">`:""}${placeDetails(p)}</div>
+  </details>${navButton(p)}</aside>`;
+}
+function locCard(p){
+  const i=visible.indexOf(p);
+  const time=p.time.match(/\d\d:\d\d/)?.[0];
+  const art=illustrations[p.key];
+  // A destination can have separate departure and arrival entries.
+  const choices=visible.slice(i+1).some(s=>s.key===p.key)?[]:alternatives[p.key]||[];
   return `${i>0?transfer(p.via):""}<article class="tl-item" id="stop-${i}">
     <span class="time">${time}</span><span class="tl-dot">${i+1}</span>
     <details>
@@ -455,13 +478,10 @@ function locCard(p){
         <span class="stop-name">${p.title}</span><span class="stop-note">${p.brief}</span>
         ${art?`<span class="stop-art"><img src="${art.src}" alt="${art.alt}" decoding="async"></span>`:""}
       </summary>
-      <div class="more"><strong>${p.time==="—"?"":p.time+" · "}${p.name}</strong>
-        <div class="ru" lang="ru">${p.ru}</div><p>${p.desc}</p>${p.detail?`<p>${p.detail}</p>`:""}
-        <div class="links">${links.join("")}</div>
-      </div>
+      <div class="more">${placeDetails(p)}</div>
     </details>
-    <a class="nav" href="${directions(p)}" aria-label="导航到${p.name}" target="_blank" rel="noopener noreferrer">导航</a>
-  </article>`;
+    ${navButton(p)}
+  </article>${choices.map(choiceCard).join("")}`;
 }
 function timeline(stops,title=""){
   return `${title?`<h2 class="group-title">${title}</h2>`:""}<div class="timeline">${stops.map(locCard).join("")}</div>`;
@@ -493,8 +513,6 @@ function dayBrief(id){
 function renderDay(d){
   const id=d.id;
   const buttons=modes[id]?.map((s,i)=>`<button data-mode="${i}" aria-pressed="${selected[id]===i}" class="${selected[id]===i?"active":""}">${s}</button>`).join("");
-  const planned=visible.filter(p=>p.time!=="—"),backups=visible.filter(p=>p.time==="—");
-  const extras=extraOptions[id];
   const phraseIds=id===3&&!selected[3]?[3,4]:[id];
   const routeText=id===2&&selected[2]?"海角 → 灯塔 → 老街 → 帝王蟹":dayRoutes[id];
   return `<header class="hero"><div class="kicker">${d.date}　/　当地时间</div><h1>${d.title}</h1><p>${routeText}</p></header>
@@ -503,10 +521,7 @@ function renderDay(d){
       <details><summary>常用俄语</summary>${phraseIds.map(n=>`<p class="caption">${phrases[n][0]}</p><blockquote lang="ru">${phrases[n][1]}</blockquote>`).join("")}</details>
     </div>
     ${id===2?dayExtras(id):""}
-    ${mainRoute(id,planned)}
-    <details class="fold"><summary>备选地点 · ${backups.length+extras.length} 处</summary>${timeline(backups)}
-      <h3 class="group-title">小红书精选 · 不占主线时间</h3>${extras.map(optionCard).join("")}
-    </details>
+    ${mainRoute(id,visible)}
     ${id===2?"":dayExtras(id)}
     <details class="fold"><summary>当天提醒与信息来源</summary><p>${d.caution}</p>
       <div class="refs">${refs[id].map(([href,text])=>anchor(href,text)).join("")}</div>
@@ -568,6 +583,7 @@ function openPlace(key){
   const place=P[key];
   const visits=visible.filter(stop=>stop.key===key);
   const stop=visits.length===1?visits[0]:null;
+  const choice=visible.flatMap(s=>alternatives[s.key]||[]).find(p=>p.key===key);
   const type=["gum","artShop","choco"].includes(key)?"购物":placeTypes[place.type];
   const image=$("place-image");
   const art=illustrations[key];
@@ -577,9 +593,9 @@ function openPlace(key){
     image.alt=art.alt;
     image.src=art.src;
   }
-  $("place-type").textContent=stop?`${type} · ${stop.time==="—"?"备选":stop.time}`:type;
+  $("place-type").textContent=stop?`${type} · ${stop.time}`:choice?`${type} · 备选`:type;
   $("place-name").textContent=place.name;
-  $("place-brief").innerHTML=stop?.brief||overviewNotes[key]||"";
+  $("place-brief").innerHTML=stop?.brief||choice?.desc||overviewNotes[key]||"";
   $("place-address").textContent=place.ru;
   $("place-nav").href=directions({...place,key});
   placeCard.showModal();
@@ -610,7 +626,7 @@ $("content").addEventListener("keydown",e=>{
 function pin(x,y,key,name,side="right",visits="all"){
   const hotel=key==="hotel",color=hotel?home:DAYS[cur].color;
   const numbers=visible.flatMap((p,i)=>p.key===key?[i+1]:[]);
-  const num=(visits==="first"?numbers.slice(0,1):visits==="later"?numbers.slice(1):numbers).join("/");
+  const num=(visits==="first"?numbers.slice(0,1):visits==="later"?numbers.slice(1):numbers).join("/")||"备";
   const w=cur?Math.max(24,String(num).length*7.6+11):hotel?24:14;
   const h=cur||hotel?24:14;
   const [dx,dy,align]={right:[w/2+5,0,"start"],left:[-w/2-5,0,"end"],up:[0,-h/2-12,"middle"],down:[0,h/2+12,"middle"]}[side];
@@ -655,7 +671,7 @@ function airportMap(outbound){
     arrow(156,194,-82)+arrow(135,130,-165)+arrow(88,84,-102)+arrow(156,60,7)+arrow(244,121,59)+arrow(217,153,-165)+
     pin(82,51,"supra","Supra 中心店","up")+pin(95,119,"hotel","凡尔赛酒店","down")+
     pin(273,168,"square","中心广场")+mapPoint("square",label(277,194,"22:00 烟花",14))+
-    pin(133,94,"pizza","披萨 · 备选")+mapPoint("romani",label(338,23,"⑦ Romani 需打车 ↗",13,"end"));
+    pin(133,94,"pizza","披萨 · 备选")+mapPoint("romani",label(338,23,"备选 · Romani 需打车 ↗",13,"end"));
   return `<div class="rail-strip">${strip}</div>`+plate("station",outbound?"酒店沿主街购物后返回取行李，向南去车站":"市区站向北到酒店，再去晚餐和广场",295,
     "M46 -5L39 52 23 83 37 111 20 156 32 204 27 236 47 302H182L187 271 208 261 204 239 244 224 247 235 261 230 259 220 306 211 318 219 365 203V-5Z",
     "M33 45L366 86M27 105L164 138 366 164M189 -5L164 138 142 302M66 199L154 213 254 196M89 -5L95 119 72 300M260 -5L238 135 254 215",
