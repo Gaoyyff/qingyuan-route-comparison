@@ -261,7 +261,11 @@ const DAYS=[
 
 const $=id=>document.getElementById(id);
 const anchor=(href,text,cls="")=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
-const yandex=p=>"https://yandex.ru/maps/75/vladivostok/?text="+encodeURIComponent((p.key==="airport"?"":"Владивосток, ")+p.ru);
+function directions(p){
+  const city=p.key==="airport"?"":", Владивосток";
+  const destination=encodeURIComponent(p.ru+city+", Приморский край");
+  return `https://www.google.com/maps/dir/?api=1&destination=${destination}&dir_action=navigate`;
+}
 const modes={2:["强风版 · 推荐","风弱路稳 · 两点版"],3:["市区漫步队","海豹队"]};
 const selected={2:0,3:0};
 let cur=0,visible=[];
@@ -319,14 +323,14 @@ function overviewContent(){
         <div>12/31 · CA811<b>12:45 → 17:10</b><span>北京 → 海参崴</span></div>
         <div>1/3 · KN878<b>19:05 → 19:55</b><span>海参崴 → 北京</span></div>
       </div>
-      <div class="hotel"><div><strong>${HOTEL.name} · 大堂集合</strong><small lang="ru">${HOTEL.ru}</small></div>${anchor(yandex(HOTEL),"导航")}</div>
+      <div class="hotel"><div><strong>${HOTEL.name} · 大堂集合</strong><small lang="ru">${HOTEL.ru}</small></div>${anchor(directions(HOTEL),"导航")}</div>
     </section>
     <h2 class="section-head">四天行程 <span class="caption">均为当地时间 · 点开看详情</span></h2>
     ${DAYS.slice(1).map(d=>`<button class="day-link" data-day="${d.id}"><b>${d.label}</b><span><strong>${dayRoutes[d.id]}</strong><small>${d.summary}</small></span></button>`).join("")}
     <h2 class="section-head">别错过这几个时间</h2>
     <div class="deadline"><b>12/31</b><span>18:48 末班进城，21:10 前离开餐厅。广场安检不带液体、保温杯和玻璃瓶。</span></div>
     <div class="deadline"><b>1/1</b><span>08:30 查${anchor(weatherURL,"风力")}，强风不走海角。15:30 前包车返店。</span></div>
-    <div class="deadline"><b>1/2</b><span>15:30 两队报位置，16:10 酒店会合。迟归者 18:15 前直接到${anchor(yandex(P.theatre),"剧院入口")}。</span></div>
+    <div class="deadline"><b>1/2</b><span>15:30 两队报位置，16:10 酒店会合。迟归者 18:15 前直接到${anchor(directions(P.theatre),"剧院入口")}。</span></div>
     <div class="deadline"><b>1/3</b><span>12:10 离店。错过 13:11 就打车，不等 16:24。</span></div>
     <h2 class="section-head">出行清单 <span class="caption" id="progress" aria-live="polite"></span></h2>
     <ul class="checklist">${packing.map(([id,name,note])=>`<li><label><input type="checkbox" data-pack="${id}" ${packed.has(id)?"checked":""}><span>${name}<small>${note}</small></span></label></li>`).join("")}</ul>
@@ -372,7 +376,7 @@ function locCard(p){
         <div class="links">${links.join("")}</div>
       </div>
     </details>
-    <a class="nav" href="${yandex(p)}" aria-label="导航到${p.name}" target="_blank" rel="noopener noreferrer">导航</a>
+    <a class="nav" href="${directions(p)}" aria-label="导航到${p.name}" target="_blank" rel="noopener noreferrer">导航</a>
   </article>`;
 }
 function timeline(stops,title=""){
@@ -386,7 +390,7 @@ function mainRoute(id,stops){
   }
   if(id===3){
     const team=selected[3]?
-      `<h2 class="group-title">海豹队 · 白天自行安排</h2><p>若赶不上酒店集合，18:15 前直接到${anchor(yandex(P.theatre),"剧院入口")}（Фастовская, 20）。</p>`:
+      `<h2 class="group-title">海豹队 · 白天自行安排</h2><p>若赶不上酒店集合，18:15 前直接到${anchor(directions(P.theatre),"剧院入口")}（Фастовская, 20）。</p>`:
       timeline(stops.filter(p=>!p.joint),"市区队 · 步行与午炮");
     return team+timeline(stops.filter(p=>p.joint),"六人会合 · 晚餐与《胡桃夹子》");
   }
