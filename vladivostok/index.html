@@ -6,9 +6,8 @@
 <title>海参崴 · 六人跨年行程｜12.31 — 01.03</title>
 <meta name="description" content="凡尔赛酒店出发：机场快线、跨年烟花、包车海岸线、市区漫步和马林斯基剧院。含强风备选、俄文地址和购票短句。">
 <meta name="theme-color" content="#f3f6f9">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'">
 <style>
-/* trip-map-builder · mobile timeline with a collapsible Leaflet map */
+/* trip-map-builder · mobile timeline and offline route plates */
 :root{
   --bg-secondary:#f3f6f9;--bg-grouped:#e8eef4;--bg-elevated:#fff;--text-primary:#162e45;
   --text-secondary:#486078;--accent:#125989;--separator:#d9e3eb;--warm:#90441c;
@@ -28,15 +27,21 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e3
 .tab small{display:block;font-size:11px;font-weight:500}
 .tab.active,.switch .active{background:var(--accent);color:white}
 .layout{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:26px;align-items:start}
-.atlas{position:sticky;top:100px;min-width:0;overflow:hidden;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
-.map-tools,.links,.line,.switch,.refs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.map-tools{justify-content:space-between;padding:10px 14px;font-size:13px}
-.map-tools button,.line button{color:var(--accent);font-weight:650;padding:5px 3px}
-#map{height:clamp(260px,55vh,620px);width:100%;background:#e8eff4}
+.atlas{position:sticky;top:90px;min-width:0;overflow:hidden;background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.links,.line,.switch,.refs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.map-head{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;gap:8px}
+.map-head h2{font-size:16px;line-height:1.4}
+.north{display:flex;align-items:center;gap:4px;font-size:12px;color:#39576b;white-space:nowrap}
+#map svg{display:block;width:100%;height:auto}
+.map-head+div,.plate+.plate{border-top:1px solid var(--separator)}
+.plate h3{padding:7px 14px;color:white;background:var(--day);font-size:13px;font-weight:600}
+.rail-strip{display:flex;align-items:center;gap:9px;padding:10px 14px;background:#e2edf5;color:#184564;font-size:14px;line-height:1.4}
+.rail-strip span{flex:1;text-align:center;font-size:12px;border-bottom:2px dashed #557994;padding-bottom:3px}
+.rail-strip small{display:block;font-weight:500}
 #map-note,.caption{color:var(--text-secondary);font-size:12px}
-#map-note{padding:10px 14px}
-.pin{background:var(--pin);border-radius:50%;color:white;text-align:center;border:2px solid white;line-height:24px;font-size:13px;font-weight:700;box-shadow:0 1px 5px #18334b55}
-.leaflet-popup-content{font:14px/1.5 system-ui;max-width:210px}
+#map-note{padding:10px 14px;line-height:1.6}
+#map-note strong{display:block;font-size:13px;color:var(--text-primary);margin-bottom:3px}
+@media(min-width:821px) and (max-height:890px){.atlas{position:static}}
 .content{min-width:0;padding-bottom:calc(36px + var(--safe-bottom));overflow-wrap:anywhere}
 .hero{padding:22px;color:white;background:#153b54;border-radius:var(--radius-lg)}
 .kicker{font-size:12px;font-weight:650;letter-spacing:.11em;color:#b9dfed}
@@ -76,25 +81,22 @@ blockquote{background:var(--bg-secondary);padding:10px 12px;border-radius:9px;ma
 @media(max-width:820px){
  .layout{display:block;padding:12px;max-width:660px}
  .atlas{position:relative;top:auto;margin-bottom:12px}
- #map{height:clamp(190px,29svh,300px)}
- .map-tools{padding:6px 12px}
  .tab{flex:1;max-width:90px;padding:6px 2px;font-size:13px}
  .hero{padding:17px}.card,.info-card{padding:13px}
 }
-@media print{.atlas,.tabs,.switch,.links,.line button,.day-link{display:none}.layout{display:block}.card{break-inside:avoid}}
+@media print{.tabs,.switch,.links{display:none}.layout{display:block}.atlas{position:static;width:105mm;margin:0 auto 12px;print-color-adjust:exact}.card,.atlas{break-inside:avoid}}
 </style>
 </head>
 <body>
 <nav class="tabs" id="tabs" aria-label="行程日期"></nav>
 <div class="layout">
-  <aside class="atlas" id="atlas" aria-label="行程地点">
-    <div class="map-tools">
-      <strong id="map-title">海参崴</strong>
-      <button id="extent" hidden>全程</button>
-      <button id="fold" aria-expanded="true" aria-controls="map" hidden>收起地图</button>
+  <aside class="atlas" id="atlas" aria-labelledby="map-title">
+    <div class="map-head">
+      <h2 id="map-title">海参崴 · 市中心</h2>
+      <span class="north"><svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path fill="#143b54" d="M7 0L14 18 7 13 0 18Z"/><path fill="#76a7b6" d="M7 0V13L0 18Z"/></svg>北</span>
     </div>
-    <div id="map" hidden aria-label="地点示意图"></div>
-    <p id="map-note">行程和俄文地址可离线阅读。联网后可看地图、打开导航。</p>
+    <div id="map"></div>
+    <p id="map-note">静态路线图可随本页离线保存。</p>
   </aside>
   <main class="content" id="content"></main>
 </div>
@@ -149,14 +151,14 @@ function stop(key,time,mode,desc,extra={}){
 const alt=(key,mode,desc)=>stop(key,"—",mode,desc);
 const coast=[
   stop("hotel","09:30","包车出发","先走耗时最不确定、离酒店最远的俄罗斯岛，回程再看离城近、能缩短的灯塔。过金角桥、俄罗斯岛大桥，预留 50–65 分钟。"),
-  stop("trail","10:20–13:00","限时徒步","从大学大道柏油路尽头到卡尔平斯基湾约 15 分钟，再到海角单程约 2.5 公里。六人只走安全段，不以走到尖端为目标。11:40 最迟原路折返，出发晚也不顺延；13:00 全员回车。",{detail:"请司机发实际合法下车点并在原地等候。图钉仅示意步道区域。林道结冰、能见度差、风力增大、队友手脚麻木均立即返回。不靠崖边，不下礁石，不喂狐狸。"}),
+  stop("trail","10:20–13:00","限时徒步","从大学大道柏油路尽头到卡尔平斯基湾约 15 分钟，再到海角单程约 2.5 公里。六人只走安全段，不以走到尖端为目标。11:40 最迟原路折返，出发晚也不顺延；13:00 全员回车。",{detail:"请司机发实际合法下车点并在原地等候。图中仅标海角方向，不标步道。林道结冰、能见度差、风力增大、队友手脚麻木均立即返回。不靠崖边，不下礁石，不喂狐狸。"}),
   stop("trail","13:00–13:15","车内路餐","在车内吃三明治、巧克力，喝热水。13:15 前开往灯塔，预留 55–70 分钟。预计 14:25 后才到或回城超时就跳过灯塔。"),
-  stop("lighthouse","14:10–14:45","岸边短停","留在陆地观景，图钉是塔的位置，并非下车点。堤道约 700 米，涨潮或结冰时不走，不踩冰面。14:45 最晚开车返城，留 45 分钟。"),
+  stop("lighthouse","14:10–14:45","岸边短停","留在陆地观景，图上标的是灯塔方向，并非下车点。堤道约 700 米，涨潮或结冰时不走，不踩冰面。14:45 最晚开车返城，留 45 分钟。"),
   stop("hotel","15:30 前","包车结束","回酒店换干衣、喝热饮。16:00 后只逛步行街与壁画，博物馆不再硬塞。")
 ];
 const sheltered=[
   stop("hotel","09:30","司机酒店接","先看桥梁管制、能见度和路面，不去海角。司机判断道路不安全就取消出车，在酒店休整。正常至灯塔岸边预留 25–35 分钟。"),
-  stop("lighthouse","10:05–10:20","可跳过","只在司机确认安全的陆地停车点远眺。风大不下车；绝不按塔身图钉徒步，不走窄堤、礁石和海冰。10:20 离开，回城约 30–45 分钟。"),
+  stop("lighthouse","10:05–10:20","可跳过","只在司机确认安全的陆地停车点远眺。风大不下车；不徒步去塔下，不走窄堤、礁石和海冰。10:20 离开，回城约 30–45 分钟。"),
   stop("square","11:05–11:45","市区车览","请司机沿 Светланская 看老建筑、古姆外墙和教堂。只在允许停车的地点停留。路况差就直接回酒店，不必用满 6 小时。"),
   stop("canteen","12:00–12:50","酒店同址午餐","门牌和酒店相同，找一楼独立入口。选红菜汤、肉饼配土豆泥和热茶，官网常规人均 400–500 ₽。如未开，先用路餐，请前台推荐已营业的店。"),
   stop("museum","13:10–14:40","室内主选","车送或从酒店步行约 6–10 分钟。看远东历史、城市老照片和常设展。官网列有元旦 15:00 活动，普通展厅当日时段请先致电核实。"),
@@ -231,7 +233,7 @@ const anchor=(href,text,cls="")=>`<a class="${cls}" href="${href}" target="_blan
 const yandex=p=>"https://yandex.ru/maps/75/vladivostok/?text="+encodeURIComponent((p.key==="airport"?"":"Владивосток, ")+p.ru);
 const modes={2:["强风版 · 推荐","风弱路稳 · 两点版"],3:["City Walk 全程","仅六人会合后"]};
 const selected={2:0,3:0};
-let cur=0,visible=[],map,layer,wide=false,folded=false;
+let cur=0,visible=[];
 const phrases={
   1:["给售票员看 · 六张到终点的普通票","Шесть билетов до Владивостока, до конечной, в обычный вагон, пожалуйста."],
   2:["问餐厅 · 1 月 1 日 18:00 六人桌、整蟹及总价","Здравствуйте! Вы работаете 1 января? Можно забронировать стол на шестерых на 18:00? Есть ли целый камчатский краб? Сколько стоит килограмм и сколько будет стоить весь краб с приготовлением?"],
@@ -258,7 +260,7 @@ function overviewContent(){
     ${DAYS.slice(1).map(d=>`<button class="day-link" style="--day:${d.color}" data-day="${d.id}"><b>${d.label}　${d.title}</b><span>${d.summary}</span></button>`).join("")}
     <h2 class="section-head">出发前分工</h2>
     <div class="card"><p class="desc">一人联系餐厅，确认 12/31 厨房停单、1/1 六人桌和整蟹；一人确认包车能坐六位乘客、有冬胎、含等候和返程；一人保管火车票，剧票每人自存。1/2 市区队可代买次日机场票。</p></div>
-    <details open><summary>付款与离线准备</summary><p>备卢布现金和小额钞票。潜艇只收现金；不要只依赖境外发行的银行卡或国内扫码支付。整蟹先问总价，六人打车按两辆车或足够大的商务车安排。</p><p>出发前保存本页并下载海参崴离线地图。路线图、外部导航和商家链接需要网络；俄文地址、行程和短句无需地图即可读取。</p></details>
+    <details open><summary>付款与离线准备</summary><p>备卢布现金和小额钞票。潜艇只收现金；不要只依赖境外发行的银行卡或国内扫码支付。整蟹先问总价，六人打车按两辆车或足够大的商务车安排。</p><p>保存本页后，路线图、俄文地址和行程都能离线看。导航和商家链接需要网络，出发前另下载海参崴离线地图。</p></details>
     <details><summary>纪念品 · 不必全挤在最后一天</summary><p>1 日福金街：设计师插画、灯塔或桥梁徽章。2 日若不坐缆车：顺路到大古姆先挑手作。3 日：本地巧克力、鸟乳糖和新年市集补货。别带鲜海产、肉制品等高风险食品回国，入境要求以海关为准。</p></details>`;
 }
 function dayExtras(id){
@@ -274,7 +276,7 @@ function locCard(p,i){
   if(p.url)links.push(anchor(p.url,"详情 / 来源","btn"));
   if(p.type==="food")links.push(anchor("https://m.dianping.com/searchshop?keyword="+q,"点评搜索","btn"),anchor("https://www.xiaohongshu.com/search_result?keyword="+q,"小红书搜索","btn"));
   return `<article class="tl-item" id="stop-${i}"><span class="tl-dot">${i+1}</span>
-    <div class="card"><div class="line"><span class="time">${p.time==="—"?"备选":p.time}</span><span class="caption">${p.mode}</span><button data-focus="${i}" ${map?"":"hidden"}>定位</button></div>
+    <div class="card"><div class="line"><span class="time">${p.time==="—"?"备选":p.time}</span><span class="caption">${p.mode}</span></div>
     <h3 class="name">${p.name}</h3><div class="ru" lang="ru">${p.ru}</div><p class="desc">${p.desc}</p>
     ${p.detail?`<details><summary>注意事项</summary><p>${p.detail}</p></details>`:""}
     <div class="links">${links.join("")}</div></div></article>`;
@@ -292,33 +294,156 @@ function renderDay(d){
     <div class="timeline">${visible.map((p,i)=>(i===split?'<h2 class="section-head">附近备选</h2>':"")+locCard(p,i)).join("")}</div>
     <h2 class="section-head">核对信息</h2><div class="refs">${refs[d.id].map(([href,text])=>anchor(href,text)).join("")}</div>`;
 }
-let points=[];
-function fit(){
-  if(!map||folded)return;
-  const city=points.filter(p=>Math.abs(p.lat-HOTEL.lat)<.025&&Math.abs(p.lng-HOTEL.lng)<.025);
-  const shown=wide||!city.length?points:city;
-  map.invalidateSize();
-  map.fitBounds(shown.map(p=>[p.lat,p.lng]),{padding:[28,28],maxZoom:16});
-  $("extent").textContent=wide?"看市区":"看全程";
+// Each plate has a 360-unit drawing grid. Enlarge the centre and separate distant
+// legs rather than shrinking the street labels to fit the airport or island.
+const ink="#16364c",sea="#286579",home="#aa4319";
+function plate(id,title,height,coast,roads,overlay,heading=""){
+  return `<section class="plate">${heading?`<h3>${heading}</h3>`:""}
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}" viewBox="0 0 360 ${height}" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <title>${title}</title>
+    <defs>
+      <pattern id="${id}-water" width="46" height="26" patternUnits="userSpaceOnUse">
+        <rect width="46" height="26" fill="#c2e5ed"/>
+        <path d="M5 7q4 3 8 0t8 0M29 20h11" fill="none" stroke="#a1d4de" stroke-width="1.2"/>
+      </pattern>
+      <pattern id="${id}-blocks" width="59" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
+        <rect width="59" height="42" fill="#fffdf6"/>
+        <path fill="#f1ecdf" d="M2 2H32V40H2ZM34 2H57V24H34ZM34 26H57V40H34Z"/>
+      </pattern>
+    </defs>
+    <rect width="360" height="${height}" fill="url(#${id}-water)"/>
+    <path d="${coast}" fill="url(#${id}-blocks)" stroke="#89b9bd" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="${roads}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="${roads}" fill="none" stroke="#d7cbb2" stroke-width="1.2"/>
+    ${overlay}</svg></section>`;
+}
+function label(x,y,text,size=14,align="middle",color=ink){
+  return `<text x="${x}" y="${y+size*.35}" text-anchor="${align}" font-size="${size}" font-weight="${size<14?550:700}" fill="${color}" stroke="${color===sea?"#c2e5ed":"#fffdf6"}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${text}</text>`;
+}
+function leg(path,dashed=false){
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${path}" stroke="white" stroke-width="7"/><path d="${path}" stroke="${DAYS[cur].color}" stroke-width="3.5" ${dashed?'stroke-dasharray="6 6"':""}/></g>`;
+}
+function arrow(x,y,angle){
+  return `<path transform="translate(${x} ${y}) rotate(${angle})" d="M-5-5L5 0 -5 5Z" fill="${DAYS[cur].color}" stroke="${DAYS[cur].color}" stroke-linejoin="round" stroke-width="2"/>`;
+}
+// Use the same stop numbers as the current timeline, including repeat visits.
+function pin(x,y,keys,name,side="right",visits="all"){
+  const places=keys.split(" "),hotel=places.includes("hotel"),color=hotel?home:DAYS[cur].color;
+  const numbers=visible.flatMap((p,i)=>places.includes(p.key)?[i+1]:[]);
+  const num=(visits==="first"?numbers.slice(0,1):visits==="later"?numbers.slice(1):numbers).join("/");
+  const w=cur?Math.max(24,String(num).length*7.6+11):hotel?24:14;
+  const h=cur||hotel?24:14;
+  const [dx,dy,align]={right:[w/2+5,0,"start"],left:[-w/2-5,0,"end"],up:[0,-h/2-12,"middle"],down:[0,h/2+12,"middle"]}[side];
+  return `<g><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${color}" stroke="white" stroke-width="2"/>
+    ${cur||hotel?`<text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="750" fill="white">${cur?num:"住"}</text>`:""}
+    ${label(x+dx,y+dy,name,hotel?15:14,align,hotel?home:ink)}</g>`;
+}
+function overviewMap(){
+  return plate("centre","凡尔赛酒店、老街、火车站和金角湾两岸",338,
+    "M49 -5L50 23 34 42 33 76 15 98 22 123 12 156 30 192 27 232 42 264 40 346H120L129 283 148 260 144 246 164 241 161 225 199 211 205 222 219 218 217 206 272 203 278 211 294 207 292 195 366 176V-5Z M190 343L207 310 246 293 274 293 300 277 316 283 365 265V345Z",
+    "M37 69L258 84 366 61M21 111L183 138 267 154 366 133M156 -5L132 132 110 272 98 345M64 28L208 47 280 0M56 192L151 201 254 180 292 183M214 309L366 300M305 82L302 181 314 304",
+    `<path fill="#cde4c9" d="M230 5L365 0 342 40 295 53 245 41ZM169 149L214 156 208 189 164 186Z"/>
+     <path d="M300 178L313 289M306 178L319 289" stroke="#72939a" stroke-width="1.6"/>
+     <path d="M296 195L313 193M304 270L321 268" stroke="#446777" stroke-width="4"/>
+     <g transform="translate(171 253) rotate(-12)" stroke="#276077" stroke-width="1.5" stroke-linejoin="round">
+       <path fill="white" d="M-8 0V-8H5L9 0ZM-4-8V-12H0V-8"/>
+       <path fill="#276077" d="M-13 0H14L8 6H-9Z"/>
+       <path d="M-6-5H-3M0-5H3"/>
+     </g>`+
+    pin(83,28,"mural","百万街壁画")+pin(48,69,"fountain","喷泉广场")+pin(147,76,"supra","Supra")+
+    pin(81,121,"hotel","凡尔赛酒店")+pin(131,166,"crab","Rakushka","left")+
+    pin(183,170,"square","中心广场")+pin(222,125,"gum","大古姆")+
+    pin(280,31,"view","鹰巢山")+pin(327,82,"funicular","小缆车","left")+
+    pin(271,195,"sub","C-56 潜艇","down")+pin(113,245,"rail","市区火车站","left")+
+    pin(299,310,"theatre","马林斯基剧院","left")+
+    label(222,259,"金 角 湾",15,"middle",sea)+
+    label(332,241,"金角桥",12,"middle",sea)+label(90,302,"↙ 灯塔方向",13));
+}
+function airportMap(outbound){
+  const strip=outbound?
+    "<b>⑥ 市区站<small>13:11 发</small></b><span>№7113 → 52 分</span><b>⑦/⑧ 机场<small>14:03 到</small></b>":
+    "<b>① 机场<small>18:48 末班</small></b><span>№7219 → 52 分</span><b>② 市区站<small>19:40 到</small></b>";
+  const route=outbound?
+    leg("M95 119L211 132 301 149 292 175 155 155 95 119M95 119L164 138 148 255")+
+    arrow(154,126,7)+arrow(258,141,11)+arrow(223,165,188)+arrow(156,198,98)+
+    pin(211,132,"choco","巧克力店","up")+pin(301,149,"gum","大古姆市集","up")+
+    pin(95,119,"hotel canteen","酒店 / 食堂","up")+pin(122,49,"artShop","插画店 · 备选")+
+    label(230,189,"11:00 折返",13)+label(82,175,"12:10 离店",13):
+    leg("M148 255L164 138 95 119 82 51 212 67 273 168 95 119")+
+    arrow(156,194,-82)+arrow(135,130,-165)+arrow(88,84,-102)+arrow(156,60,7)+arrow(244,121,59)+arrow(217,153,-165)+
+    pin(82,51,"supra","Supra 中心店","up")+pin(95,119,"hotel","凡尔赛酒店","down")+
+    pin(273,168,"square","中心广场")+label(277,194,"22:00 烟花",14)+
+    pin(133,94,"pizza","披萨 · 备选")+label(338,23,"⑦ Romani 需打车 ↗",13,"end");
+  return `<div class="rail-strip">${strip}</div>`+plate("station",outbound?"酒店沿主街购物后返回取行李，向南去车站":"市区站向北到酒店，再去晚餐和广场",295,
+    "M46 -5L39 52 23 83 37 111 20 156 32 204 27 236 47 302H182L187 271 208 261 204 239 244 224 247 235 261 230 259 220 306 211 318 219 365 203V-5Z",
+    "M33 45L366 86M27 105L164 138 366 164M189 -5L164 138 142 302M66 199L154 213 254 196M89 -5L95 119 72 300M260 -5L238 135 254 215",
+    `<path fill="#cde4c9" d="M242 158L311 169 301 206 245 212Z"/>`+route+
+    pin(148,255,"rail","市区火车站","left")+label(164,277,"Алеутская, 4",13)+
+    label(290,52,"福金步行街",13)+label(143,225,"阿列乌茨卡亚街",12,"end")+
+    label(outbound?213:300,outbound?80:127,"Светланская",12)+
+    label(287,259,"金 角 湾",15,"middle",sea));
+}
+function charterMap(both){
+  const drive=both?plate("island","酒店经大桥去俄罗斯岛，原路回市区再往西南看灯塔",184,
+    "M37 -5L69 42 50 62 29 99 46 111 84 80 126 63 192 24 225 27 252 2 251 42 207 63 186 98 213 104 296 83 367 93V-5Z M115 125L151 107 203 134 254 108 298 135 268 165 224 183 211 194H100Z",
+    "M40 97L110 35 251 10 269 68 253 125 206 163",
+    leg("M110 35L251 10 269 68 253 125 206 163M110 35L40 97",true)+arrow(260,92,106)+arrow(74,67,138)+
+    pin(110,35,"hotel","凡尔赛酒店","up")+pin(206,163,"trail","托比津海角")+
+    pin(40,97,"lighthouse","灯塔","down")+label(182,130,"俄罗斯岛",13)+label(279,42,"金角桥",12,"start")+
+    label(270,100,"俄罗斯岛大桥",12,"start")+label(113,89,"原路回城",12,"middle",sea),
+    "09:30 包车 · 风弱路稳才去海角，11:40 折返"):
+    plate("wind","强风时不去海角。灯塔可跳过，回市中心车览",137,
+    "M35 -5L57 42 35 68 21 98 44 114 69 107 88 76 145 63 220 74 294 60 364 29V-5Z M250 140L303 105 366 88V145Z",
+    "M44 101L79 55 119 34 243 52 363 10",
+    leg("M119 34L68 52 44 101 88 61 138 48 243 52",true)+arrow(56,75,117)+arrow(180,50,2)+
+    pin(119,34,"hotel","酒店出发","right","first")+pin(44,101,"lighthouse","灯塔 · 岸上看")+
+    pin(243,52,"square","中心广场")+label(238,95,"金 角 湾",14,"middle",sea),
+    "09:30 包车 · 强风不去海角，灯塔可跳过");
+  return drive+plate("oldtown","酒店附近老街步行与帝王蟹晚餐",249,
+    "M36 -5L54 36 37 66 24 81 36 115 24 141 37 197 30 255H246L250 238 297 227 304 235 365 219V-5Z",
+    "M54 22L366 55M28 77L366 96M29 134L366 182M231 -5L182 254M111 -5L106 144 86 256M156 -5L146 82 116 253",
+    (both?"":leg("M106 144L264 170 250 195 106 144")+arrow(222,163,10)+arrow(167,166,-160)+pin(264,170,"museum","历史馆"))+
+    leg("M106 144L45 78 146 83 151 32 207 39 186 219")+
+    arrow(78,114,-132)+arrow(95,80,3)+arrow(149,58,-85)+arrow(198,114,97)+
+    pin(106,144,both?"hotel":"canteen hotel",both?"凡尔赛酒店":"酒店 / 食堂","down","later")+
+    pin(45,78,"fountain","喷泉广场")+pin(146,83,"artShop","插画店")+
+    pin(151,32,"mural","百万街壁画","left")+pin(186,219,"crab","Rakushka")+
+    label(271,57,"福金步行街",13)+label(108,219,"18:00 晚餐",13),
+    both?"15:30 前返店 · 16:00 老街散步":"中午回酒店吃饭 · 16:00 老街散步");
+}
+function theatreMap(joint){
+  const walk=joint?"":plate("walk","从酒店到列宁像和车站，向东游览滨海街，下午从鹰巢山回美术馆",302,
+    "M26 -5L31 38 14 66 18 113 8 157 21 209 15 246 28 310H128L135 255 152 248 147 224 183 213 191 225 207 221 206 212 253 204 270 186 309 176 320 184 366 162V-5Z",
+    "M19 65L158 102 255 119 366 83M127 -5L94 156 99 310M14 151L120 165 241 200M213 -5L160 145 117 232M47 264L156 114 296 92",
+    `<path fill="#cde4c9" d="M206 0H350L323 55 265 51 252 65 220 33ZM135 122L182 129 176 156 141 155Z"/>`+
+    leg("M55 66L32 118 48 253 106 235 160 145 224 196 252 147 224 196 211 101")+
+    leg("M211 101L323 84 274 31 121 26 94 156",true)+leg("M94 156L55 66")+
+    arrow(39,188,83)+arrow(77,244,-17)+arrow(134,187,-59)+arrow(187,167,39)+arrow(216,141,-98)+
+    arrow(275,91,-9)+arrow(299,58,-132)+arrow(179,28,182)+arrow(107,94,102)+arrow(74,111,-113)+
+    pin(55,66,"hotel","凡尔赛酒店","up","first")+pin(48,253,"market","列宁像","down")+
+    pin(106,235,"rail","市区站")+pin(160,145,"church","教堂","up")+
+    pin(224,196,"sub gun","C-56 潜艇 / 午炮","down")+pin(252,147,"arch","凯旋门")+
+    pin(211,101,"pie","俄式午餐","up")+pin(323,84,"funicular","缆车下站","down")+
+    pin(274,31,"view","鹰巢山","right")+pin(94,156,"gallery","美术馆","down")+
+    label(261,267,"金 角 湾",15,"middle",sea),
+    "市区队 · 12:00 潜艇旁听午炮，下午返回美术馆");
+  return walk+plate("evening","酒店集合，Tiama 晚餐，过金角桥到马林斯基剧院",joint?223:171,
+    "M-5 -5V112L52 105 92 87 154 81 166 89 181 83 178 76 262 64 365 39V-5Z M109 230L158 137 192 127 204 132 257 117 285 122 364 89V230Z",
+    "M0 16L107 64 249 31 365 13M244 -4L260 155 365 133M169 155L366 124",
+    leg("M46 29L107 64")+leg("M107 64L247 31 257 145",true)+arrow(77,47,30)+arrow(184,46,-13)+arrow(253,96,85)+
+    pin(46,29,"hotel","凡尔赛酒店","right",joint?"all":"later")+pin(107,64,"tiama","Tiama","left")+
+    pin(257,145,"theatre","马林斯基剧院","left")+
+    label(270,87,"金角桥",13,"start",sea)+label(107,112,"金 角 湾",14,"middle",sea)+
+    (joint?label(248,186,"19:00《胡桃夹子》",15):""),
+    "六人会合 · 16:10 酒店集合，17:35 两车过桥");
 }
 function draw(){
-  if(!map)return;
-  layer.clearLayers();
-  points=cur?visible:[HOTEL,P.square,P.airport,P.rail,P.crab,P.lighthouse,P.trail,P.theatre,P.gum,P.sub];
-  const grouped=new Map();
-  points.forEach((p,i)=>{
-    const k=p.ru;
-    if(!grouped.has(k))grouped.set(k,[]);
-    grouped.get(k).push(i);
-  });
-  grouped.forEach(indices=>{
-    const i=indices[0],p=points[i],color=p.time==="—"?"#677b8a":DAYS[cur].color;
-    const icon=L.divIcon({className:"",iconSize:[28,28],iconAnchor:[14,14],html:`<div class="pin" style="--pin:${color}">${cur?i+1:p===HOTEL?"住":"·"}</div>`});
-    const body=indices.map(j=>`${cur?`${j+1} · ${points[j].time} `:""}${points[j].name}`).join("<br>");
-    L.marker([p.lat,p.lng],{icon,title:p.name}).addTo(layer).bindPopup(`${body}<br>${p.ru}<br>${anchor(yandex(p),"打开 Yandex")}`);
-  });
-  if(cur)L.polyline(points.filter(p=>p.time!=="—").map(p=>[p.lat,p.lng]),{color:DAYS[cur].color,weight:2,opacity:.52,dashArray:"5,6",interactive:false}).addTo(layer);
-  fit();
+  const titles=["海参崴 · 市中心与金角湾","12/31 · 从车站到跨年广场","1/1 · 包车与老街","1/2 · "+(selected[3]?"六人会合":"市区漫步与看剧"),"1/3 · 沿街采购与返程"];
+  const tips=["酒店往北是老街，往南是火车站。去剧院要过金角桥。","出站沿街向北，左转到酒店。晚饭后向东去中心广场。","下午从喷泉广场沿福金街向东走，再向北看壁画。","剧院在金角湾南岸，认准 Фастовская, 20。","沿主街向东采购，回酒店取行李后向南去市区站。"];
+  $("atlas").style.setProperty("--day",DAYS[cur].color);
+  $("map-title").textContent=titles[cur];
+  $("map").innerHTML=[overviewMap,()=>airportMap(false),()=>charterMap(selected[2]),()=>theatreMap(selected[3]),()=>airportMap(true)][cur]();
+  $("map-note").innerHTML=`<strong>${tips[cur]}</strong>${cur?"编号对应行程卡，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例，实际走法请用卡片导航。`;
 }
 function go(id){
   cur=id;
@@ -326,43 +451,18 @@ function go(id){
   visible=d.locations;
   if(id===2)visible=[...(selected[2]?coast:sheltered),...visible];
   if(id===3&&selected[3])visible=visible.filter(p=>p.joint);
-  wide=id===2||id===3;
   $("tabs").querySelectorAll("button").forEach(b=>{
     const active=Number(b.dataset.day)===id;
     b.classList.toggle("active",active);
     b.setAttribute("aria-pressed",String(active));
   });
-  $("map-title").textContent=d.label+" · 地点示意";
   $("content").style.setProperty("--day",d.color);
   $("content").innerHTML=(id?renderDay(d):overviewContent())+
     '<p class="foot">核对于 2026.12.30 · 交通用时为预留，餐厅未代订。节日营业及天气请当天复核。餐饮依据官网与本地资料，点评及小红书为自行检索入口。</p>';
   draw();
   window.scrollTo(0,0);
 }
-function toggleMap(){
-  folded=!folded;
-  $("map").hidden=folded;
-  $("extent").hidden=folded;
-  $("fold").textContent=folded?"展开地图":"收起地图";
-  $("fold").setAttribute("aria-expanded",String(!folded));
-  if(!folded)fit();
-}
-function initMap(){
-  if(!window.L)return;
-  $("map").hidden=false;
-  map=L.map("map",{scrollWheelZoom:false}).setView([HOTEL.lat,HOTEL.lng],14);
-  layer=L.layerGroup().addTo(map);
-  $("map-note").textContent="数字对应当天顺序，重复地点共用首个编号，灰色是备选。虚线仅示意先后，不是实际步道或车道。";
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
-    maxZoom:19,attribution:"© OpenStreetMap contributors © CARTO"
-  }).on("tileerror",()=>{$("map-note").textContent="底图加载不完整，请使用卡片俄文地址。虚线不能用作实际导航。"}).addTo(map);
-  $("fold").hidden=$("extent").hidden=false;
-  $("content").querySelectorAll("[data-focus]").forEach(b=>b.hidden=false);
-  draw();
-}
 $("tabs").innerHTML=DAYS.map(d=>`<button class="tab" data-day="${d.id}">${d.label}<small>${d.short}</small></button>`).join("");
-$("extent").onclick=()=>{wide=!wide;fit()};
-$("fold").onclick=toggleMap;
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");
   if(!b)return;
@@ -373,22 +473,11 @@ document.addEventListener("click",e=>{
   }else if(b.dataset.mode!==undefined){
     selected[cur]=Number(b.dataset.mode);
     go(cur);
-  }else if(b.dataset.focus!==undefined&&map){
-    const p=visible[Number(b.dataset.focus)];
-    if(folded)toggleMap();
-    $("atlas").scrollIntoView({block:"nearest"});
-    map.setView([p.lat,p.lng],16);
-    L.popup().setLatLng([p.lat,p.lng]).setContent(`<b>${p.name}</b><br>${p.ru}<br>${anchor(yandex(p),"打开 Yandex")}`).openOn(map);
   }
 });
 function route(){go(/^#day[0-4]$/.test(location.hash)?Number(location.hash.slice(-1)):0)}
 window.addEventListener("hashchange",route);
 route();
-// The timeline must work even without the mapping CDN or a mobile data connection.
-const leaflet=document.createElement("script");
-leaflet.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-leaflet.onload=initMap;
-document.head.appendChild(leaflet);
 </script>
 </body>
 </html>
