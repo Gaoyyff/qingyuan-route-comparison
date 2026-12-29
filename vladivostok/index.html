@@ -108,11 +108,21 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 @media print{.tabs,.switch,.links,.nav{display:none}.tl-item,.plate{break-inside:avoid}body{print-color-adjust:exact}}
 .north{display:flex;align-items:center;gap:4px;font-size:12px;color:#39576b;white-space:nowrap}
 #map svg{display:block;width:100%;height:auto}
-#map a{cursor:pointer;touch-action:manipulation}
-#map svg a{text-decoration:none}
-#map svg a text{pointer-events:all}
-#map svg a:hover text:last-child,#map svg a:focus-visible text:last-child{fill:#07568a;text-decoration:underline}
-#map svg a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#map [data-place]{cursor:pointer;touch-action:manipulation}
+#map [data-place] text{pointer-events:all}
+#map [data-place]:is(:hover,:focus-visible) text:last-child{fill:#07568a;text-decoration:underline}
+#map [data-place]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rail-strip button{min-height:44px;text-align:left;color:var(--accent)}
+#place-card{width:min(380px,calc(100% - 24px));margin:auto;padding:20px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 14px 50px #102c4240;overflow-wrap:anywhere;max-height:90dvh;overscroll-behavior:contain}
+#place-card::backdrop{background:rgba(12,35,51,.42)}
+#place-card h2{font-size:20px;line-height:1.35;margin:6px 34px 6px 0}
+#place-close{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;color:var(--muted)}
+#place-close:hover{background:var(--mist)}
+#place-brief{font-size:15px;margin:10px 0;color:var(--muted)}
+#place-address{background:var(--mist);border-radius:10px;padding:10px 12px;font-size:15px;user-select:text}
+#place-nav{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:16px;background:var(--accent);color:white;font-weight:650;text-decoration:none;border-radius:12px}
+html:has(#place-card[open]){overflow:hidden}
+@media(max-width:540px){#place-card{margin:auto auto calc(12px + env(safe-area-inset-bottom,0px))}}
 .map-head+div,.plate+.plate{border-top:1px solid var(--separator)}
 .plate h3{padding:7px 14px;color:white;background:var(--day);font-size:13px;font-weight:600}
 .rail-strip{display:flex;align-items:center;gap:9px;padding:10px 14px;background:#e2edf5;color:#184564;font-size:14px;line-height:1.4}
@@ -123,6 +133,16 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 <body>
 <nav class="tabs" id="tabs" aria-label="行程日期"></nav>
 <main class="content" id="content"></main>
+<dialog id="place-card" aria-labelledby="place-name" aria-describedby="place-brief place-address">
+  <button id="place-close" type="button" aria-label="关闭地点卡片" autofocus>×</button>
+  <p id="place-type" class="kicker"></p>
+  <h2 id="place-name"></h2>
+  <p id="place-brief"></p>
+  <p id="place-address" lang="ru"></p>
+  <a id="place-nav" target="_blank" rel="noopener noreferrer" aria-label="用 Google 地图导航">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L21 3 14 21 11 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>导航
+  </a>
+</dialog>
 <template id="map-template">
   <details>
   <summary>查看路线图</summary>
@@ -463,11 +483,58 @@ function leg(path,dashed=false){
 function arrow(x,y,angle){
   return `<path transform="translate(${x} ${y}) rotate(${angle})" d="M-5-5L5 0 -5 5Z" fill="${DAYS[cur].color}" stroke="${DAYS[cur].color}" stroke-linejoin="round" stroke-width="2"/>`;
 }
-function mapLink(key,content){
-  const place={...P[key],key};
-  return `<a href="${directions(place)}" target="_blank" rel="noopener noreferrer" aria-label="用 Google 地图导航到${place.name}">${content}</a>`;
+const placeTypes={hotel:"住宿",food:"餐饮",spot:"景点",transport:"交通"};
+const overviewNotes={
+  hotel:"三晚都住这里，六人集合点在酒店大堂。",
+  rail:"机场快线在 4 号郊区列车楼乘车，别走错到旁边的老站。",
+  airport:"机场快线站和航站楼之间有室内连廊。",
+  supra:"格鲁吉亚餐厅，推荐汤包和船形芝士面包。",
+  square:"跨年烟花计划在 22:00 举行，提前留出安检时间。",
+  lighthouse:"只在司机确认安全的岸上远观。导航标的是灯塔方向，不是下车点。",
+  trail:"仅在向导确认步道安全时出发。11:40 前折返，13:00 回到车上。导航仅指向步道区域。",
+  fountain:"从这里沿福金步行街往东走，风大时绕开海边。",
+  mural:"在开放的老街院落看居民肖像和舞龙壁画。",
+  crab:"元旦晚餐候选，订桌时先确认整蟹库存和含加工费的总价。",
+  sub:"可以参观中央控制舱和鱼雷舱。备好现金，不带大背包。",
+  funicular:"从下站乘缆车上山，停运时别走结冰的长阶梯。",
+  view:"缆车上站到平台还需步行，风大或有冰就跳过。",
+  theatre:"《胡桃夹子》在滨海舞台大剧场演出，18:15 在入口会合。",
+  gum:"一楼看当地手作，二楼看新年装饰。"
+};
+const placeCard=$("place-card");
+function openPlace(key){
+  const place=P[key];
+  const visits=visible.filter(stop=>stop.key===key);
+  const stop=visits.length===1?visits[0]:null;
+  const type=["gum","artShop","choco"].includes(key)?"购物":placeTypes[place.type];
+  $("place-type").textContent=stop?`${type} · ${stop.time==="—"?"备选":stop.time}`:type;
+  $("place-name").textContent=place.name;
+  $("place-brief").innerHTML=stop?.brief||overviewNotes[key]||"";
+  $("place-address").textContent=place.ru;
+  $("place-nav").href=directions({...place,key});
+  placeCard.showModal();
 }
-// Each link has one destination, even when the itinerary visits it twice.
+$("place-close").onclick=()=>placeCard.close();
+placeCard.addEventListener("click",e=>{
+  if(e.target!==placeCard)return;
+  const r=placeCard.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)placeCard.close();
+});
+function mapPoint(key,content,tag="g"){
+  const attrs=tag==="g"?'role="button" tabindex="0"':'type="button"';
+  return `<${tag} ${attrs} data-place="${key}" aria-haspopup="dialog" aria-controls="place-card" aria-label="查看${P[key].name}">${content}</${tag}>`;
+}
+$("content").addEventListener("click",e=>{
+  const point=e.target.closest("#map [data-place]");
+  if(point)openPlace(point.dataset.place);
+});
+$("content").addEventListener("keydown",e=>{
+  const point=e.target.closest("#map g[data-place]");
+  if(!point||!["Enter"," "].includes(e.key))return;
+  e.preventDefault();
+  if(!e.repeat)openPlace(point.dataset.place);
+});
+// Keep the marker, number and name in a single tap target.
 function pin(x,y,key,name,side="right",visits="all"){
   const hotel=key==="hotel",color=hotel?home:DAYS[cur].color;
   const numbers=visible.flatMap((p,i)=>p.key===key?[i+1]:[]);
@@ -476,7 +543,7 @@ function pin(x,y,key,name,side="right",visits="all"){
   const h=cur||hotel?24:14;
   const [dx,dy,align]={right:[w/2+5,0,"start"],left:[-w/2-5,0,"end"],up:[0,-h/2-12,"middle"],down:[0,h/2+12,"middle"]}[side];
   const hitWidth=Math.max(38,w);
-  return mapLink(key,`<rect x="${x-hitWidth/2}" y="${y-19}" width="${hitWidth}" height="38" rx="10" fill="transparent" pointer-events="all"/>
+  return mapPoint(key,`<rect x="${x-hitWidth/2}" y="${y-19}" width="${hitWidth}" height="38" rx="10" fill="transparent" pointer-events="all"/>
     <rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${color}" stroke="white" stroke-width="2"/>
     ${cur||hotel?`<text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="750" fill="white">${cur?num:"住"}</text>`:""}
     ${label(x+dx,y+dy,name,hotel?15:14,align,hotel?home:ink)}`);
@@ -500,12 +567,12 @@ function overviewMap(){
     pin(271,195,"sub","C-56 潜艇","down")+pin(113,245,"rail","市区火车站","left")+
     pin(299,310,"theatre","马林斯基剧院","left")+
     label(222,259,"金 角 湾",15,"middle",sea)+
-    label(332,241,"金角桥",12,"middle",sea)+mapLink("lighthouse",label(90,302,"↙ 灯塔方向",13)));
+    label(332,241,"金角桥",12,"middle",sea)+mapPoint("lighthouse",label(90,302,"↙ 灯塔方向",13)));
 }
 function airportMap(outbound){
   const strip=outbound?
-    mapLink("rail","<b>⑥ 市区站<small>13:11 发</small></b>")+"<span>№7113 → 52 分</span>"+mapLink("airport","<b>⑦/⑧ 机场<small>14:03 到</small></b>"):
-    mapLink("airport","<b>① 机场<small>18:48 末班</small></b>")+"<span>№7219 → 52 分</span>"+mapLink("rail","<b>② 市区站<small>19:40 到</small></b>");
+    mapPoint("rail","<b>⑥ 市区站<small>13:11 发</small></b>","button")+"<span>№7113 → 52 分</span>"+mapPoint("airport","<b>⑦/⑧ 机场<small>14:03 到</small></b>","button"):
+    mapPoint("airport","<b>① 机场<small>18:48 末班</small></b>","button")+"<span>№7219 → 52 分</span>"+mapPoint("rail","<b>② 市区站<small>19:40 到</small></b>","button");
   const route=outbound?
     leg("M95 119L211 132 301 149 292 175 155 155 95 119H53M95 119L164 138 148 255")+
     arrow(154,126,7)+arrow(258,141,11)+arrow(223,165,188)+arrow(156,198,98)+
@@ -515,13 +582,13 @@ function airportMap(outbound){
     leg("M148 255L164 138 95 119 82 51 212 67 273 168 95 119")+
     arrow(156,194,-82)+arrow(135,130,-165)+arrow(88,84,-102)+arrow(156,60,7)+arrow(244,121,59)+arrow(217,153,-165)+
     pin(82,51,"supra","Supra 中心店","up")+pin(95,119,"hotel","凡尔赛酒店","down")+
-    pin(273,168,"square","中心广场")+mapLink("square",label(277,194,"22:00 烟花",14))+
-    pin(133,94,"pizza","披萨 · 备选")+mapLink("romani",label(338,23,"⑦ Romani 需打车 ↗",13,"end"));
+    pin(273,168,"square","中心广场")+mapPoint("square",label(277,194,"22:00 烟花",14))+
+    pin(133,94,"pizza","披萨 · 备选")+mapPoint("romani",label(338,23,"⑦ Romani 需打车 ↗",13,"end"));
   return `<div class="rail-strip">${strip}</div>`+plate("station",outbound?"酒店沿主街购物后返回取行李，向南去车站":"市区站向北到酒店，再去晚餐和广场",295,
     "M46 -5L39 52 23 83 37 111 20 156 32 204 27 236 47 302H182L187 271 208 261 204 239 244 224 247 235 261 230 259 220 306 211 318 219 365 203V-5Z",
     "M33 45L366 86M27 105L164 138 366 164M189 -5L164 138 142 302M66 199L154 213 254 196M89 -5L95 119 72 300M260 -5L238 135 254 215",
     `<path fill="#cde4c9" d="M242 158L311 169 301 206 245 212Z"/>`+route+
-    pin(148,255,"rail","市区火车站","left")+mapLink("rail",label(164,277,"Алеутская, 4",13))+
+    pin(148,255,"rail","市区火车站","left")+mapPoint("rail",label(164,277,"Алеутская, 4",13))+
     label(290,52,"福金步行街",13)+label(143,225,"阿列乌茨卡亚街",12,"end")+
     label(outbound?213:300,outbound?80:127,"Светланская",12)+
     label(287,259,"金 角 湾",15,"middle",sea));
@@ -552,7 +619,7 @@ function charterMap(both){
     (both?"":pin(64,144,"canteen","食堂","down"))+
     pin(45,78,"fountain","喷泉广场")+pin(146,83,"artShop","插画店")+
     pin(151,32,"mural","百万街壁画","left")+pin(186,219,"crab","Rakushka")+
-    label(271,57,"福金步行街",13)+mapLink("crab",label(108,219,"18:00 晚餐",13)),
+    label(271,57,"福金步行街",13)+mapPoint("crab",label(108,219,"18:00 晚餐",13)),
     both?"15:30 前返店 · 16:00 老街散步":"中午回酒店吃饭 · 16:00 老街散步");
 }
 function theatreMap(joint){
@@ -578,7 +645,7 @@ function theatreMap(joint){
     pin(46,29,"hotel","凡尔赛酒店","right",joint?"all":"later")+pin(107,64,"tiama","Tiama","left")+
     pin(257,145,"theatre","马林斯基剧院","left")+
     label(270,87,"金角桥",13,"start",sea)+label(107,112,"金 角 湾",14,"middle",sea)+
-    (joint?mapLink("theatre",label(248,186,"19:00《胡桃夹子》",15)):""),
+    (joint?mapPoint("theatre",label(248,186,"19:00《胡桃夹子》",15)):""),
     "六人会合 · 16:10 酒店集合，17:35 两车过桥");
 }
 function draw(){
@@ -587,9 +654,10 @@ function draw(){
   $("atlas").style.setProperty("--day",DAYS[cur].color);
   $("map-title").textContent=titles[cur];
   $("map").innerHTML=[overviewMap,()=>airportMap(false),()=>charterMap(selected[2]),()=>theatreMap(selected[3]),()=>airportMap(true)][cur]();
-  $("map-note").innerHTML=`<strong>点标记或地名，用 Google 地图导航。</strong>${tips[cur]}${cur?"编号对应时间轴，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例。`;
+  $("map-note").innerHTML=`<strong>点标记或地名查看地点，再点「导航」打开 Google 地图。</strong>${tips[cur]}${cur?"编号对应时间轴，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例。`;
 }
 function go(id){
+  if(placeCard.open)placeCard.close();
   cur=id;
   const d=DAYS[id];
   visible=d.locations;
