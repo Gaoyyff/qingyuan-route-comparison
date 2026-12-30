@@ -139,7 +139,10 @@ details[open]>summary::after,details[open]>summary .stop-name::after{transform:r
 #place-close:hover{background:var(--mist)}
 #place-brief{font-size:15px;margin:10px 0;color:var(--muted);text-wrap:pretty}
 #place-address{background:var(--mist);border-radius:10px;padding:10px 12px;font-size:15px;user-select:text}
-#place-nav{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:14px 20px 20px;background:var(--accent);color:white;font-weight:650;text-decoration:none;border-radius:12px}
+.place-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 20px 20px;flex:none}
+.place-actions a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;background:var(--accent);color:white;font-weight:650;text-decoration:none;border-radius:12px;white-space:nowrap}
+#place-yango{background:#fce3d6;color:#9a2f12}
+@media(max-width:380px){.place-actions{margin-inline:14px;gap:8px}.place-actions a{font-size:15px;gap:4px}}
 html:has(#place-card[open]){overflow:hidden}
 @media(max-width:540px){#place-card{margin:auto auto calc(12px + env(safe-area-inset-bottom,0px))}}
 .route-map[open] .expand-map,.route-map:not([open]) .collapse-map{display:none}
@@ -166,9 +169,14 @@ html:has(#place-card[open]){overflow:hidden}
       <p id="place-address" lang="ru"></p>
     </div>
   </div>
-  <a id="place-nav" target="_blank" rel="noopener noreferrer" aria-label="用 Google 地图导航">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L21 3 14 21 11 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>导航
-  </a>
+  <div class="place-actions">
+    <a id="place-nav" target="_blank" rel="noopener noreferrer" aria-label="用 Google 地图导航">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L21 3 14 21 11 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Google 导航
+    </a>
+    <a id="place-yango" target="_blank" rel="noopener noreferrer" aria-label="用 Yango 地图导航">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L21 3 14 21 11 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Yango 导航
+    </a>
+  </div>
 </dialog>
 <template id="map-template">
   <details class="route-map" open>
@@ -325,12 +333,12 @@ const alternatives={
   supra:[
     alt("romani","Supra Romani · 早到再去","离开市中心，单程打车预留 15–25 分钟。只有赶上 17:48、已确认六人桌且能在 20:40 前离店才考虑。"),
     alt("pizza","Pizzaiolo · 赶时间选这家","酒店步行约 2–5 分钟。2ГИС 现名为意大利披萨店，按 9 号门牌找。问能否外带，在酒店吃完再去广场。"),
-    {name:"Studio · 去广场顺路",ru:"Студио, Светланская, 18а",type:"food",tel:"+74232552222",note:1,desc:"Supra 排队时，可沿去广场的方向问这家。只在能立即入座、快速上汤和主食时吃，仍要 21:10 前离店。"}
+    {yango:"studio",name:"Studio · 去广场顺路",ru:"Студио, Светланская, 18а",type:"food",tel:"+74232552222",note:1,desc:"Supra 排队时，可沿去广场的方向问这家。只在能立即入座、快速上汤和主食时吃，仍要 21:10 前离店。"}
   ],
   crab:[
     alt("ocean","第五海洋 · 海鲜","若 Rakushka 不营业或无蟹，再问这家是否有整蟹及六人桌。确认后用两辆车，市区预留 15–25 分钟。"),
-    {name:"Ностальгия · 俄餐和整蟹",ru:"Ностальгия, 1-я Морская, 6/25",type:"food",note:6,desc:"Rakushka 无蟹时再问这家。可点罗宋汤，整蟹历史参考价 4,200 ₽/公斤，先电话确认六人桌和当日价格。",tel:"+79941077977"},
-    {name:"Chinoaru · 饭后小酌",ru:"Chinoaru, Семёновская, 3а",type:"food",note:1,desc:"20:00 晚餐后还有精神再去百万街，适合看中式装饰、喝杯鸡尾酒。先问元旦营业和六人位，路滑就回酒店。",tel:"+74232061718"}
+    {yango:"nostalgia",name:"Ностальгия · 俄餐和整蟹",ru:"Ностальгия, 1-я Морская, 6/25",type:"food",note:6,desc:"Rakushka 无蟹时再问这家。可点罗宋汤，整蟹历史参考价 4,200 ₽/公斤，先电话确认六人桌和当日价格。",tel:"+79941077977"},
+    {yango:"chinoaru",name:"Chinoaru · 饭后小酌",ru:"Chinoaru, Семёновская, 3а",type:"food",note:1,desc:"20:00 晚餐后还有精神再去百万街，适合看中式装饰、喝杯鸡尾酒。先问元旦营业和六人位，路滑就回酒店。",tel:"+74232061718"}
   ],
   pie:[
     alt("lunch","古姆后院披萨","午餐等位超过 15 分钟就来这里吃披萨。如果下午太冷，可提前逛古姆再去美术馆。")
@@ -339,13 +347,57 @@ const alternatives={
     alt("canteen","酒店一楼历史食堂","就在集合点同一门牌。先吃热汤、肉饼和土豆泥，队员分批到也能分批取餐。17:35 发车时间不变。")
   ],
   theatre:[
-    {name:"Осиё · 散场后吃烤串",ru:"Осиё, Пихтовая, 10",type:"food",tel:"+79960867711",note:1,desc:"只作散场后加餐，先问厨房是否接单。离剧院步行约 5 分钟，烤串分量大。路面结冰就直接坐车返店。"}
+    {yango:"grill",name:"Осиё · 散场后吃烤串",ru:"Осиё, Пихтовая, 10",type:"food",tel:"+79960867711",note:1,desc:"只作散场后加餐，先问厨房是否接单。离剧院步行约 5 分钟，烤串分量大。路面结冰就直接坐车返店。"}
   ],
   gum:[
     alt("artShop","福金街插画店","若元旦没买到插画，10:00 去这里；11:00 前往酒店方向返回。"),
-    {name:"Clover House · 地下一层超市",ru:"Самбери, Семёновская, 15",note:2,desc:"想买红茶、巧克力，10:00 用这里替换大古姆，不连逛。Самбери 可能缺货，没货不再绕路，11:00 前往酒店走。"}
+    {yango:"clover",name:"Clover House · 地下一层超市",ru:"Самбери, Семёновская, 15",note:2,desc:"想买红茶、巧克力，10:00 用这里替换大古姆，不连逛。Самбери 可能缺货，没货不再绕路，11:00 前往酒店走。"}
   ]
 };
+// Verified Yango Maps pages; plain text search sends some places to the wrong spot.
+const yangoPages={
+  hotel:"org/versailles/1082746170",
+  airport:"org/vladivostok_knevichi_terminal_a/18419541724",
+  rail:"org/prigorodnyye_kassy/181808908677",
+  supra:"org/supra/1795115758",
+  romani:"org/supra_romani/209289452542",
+  pizza:"org/italian_pizzeria/1139334129",
+  lighthouse:"org/tokarevsky_lighthouse/187563148606",
+  museum:"org/museum_reserve_of_the_history_of_the_far_east_named_after_v_k_arsenyev/1041002995",
+  canteen:"org/ne_rydaj_/27325459488",
+  fountain:"org/naberezhnaya_sportivnoy_gavani/211467208838",
+  artShop:"org/soberizki/222701588581",
+  dad:"org/dad/203144493889",
+  crab:"org/rakushka/222344469815",
+  ocean:"org/5th_ocean/1121141201",
+  market:"org/vladimir_lenin/211480527159",
+  church:"org/spaso_preobrazhenskiy_kafedralny_sobor/51713571939",
+  sub:"org/military_history_museum_of_the_pacific_fleet_submarine_s_56/1689100646",
+  arch:"org/tsesarevich_nicholas_arc/235283835717",
+  gun:"org/military_history_museum_of_the_pacific_fleet_submarine_s_56/1689100646",
+  pie:"org/serp_i_molot/161416120104",
+  lunch:"org/pizza_prosto/199216548880",
+  funicular:"org/funikuler/241134440580",
+  view:"org/smotrovaya_ploshchadka/145216527348",
+  gallery:"org/primorye_state_art_gallery/1112105062",
+  tiama:"org/tiama/5884478741",
+  theatre:"org/mariinsky_theater_primorskaya_stage/166886115425",
+  choco:"org/primorskiy_konditer/41985613197",
+  gum:"org/big_gum/1029410088",
+  studio:"org/studio/1017537147",
+  nostalgia:"org/nostalgia/1272491526",
+  chinoaru:"org/chinoaru/212770886675",
+  grill:"org/osiyo/1734911872",
+  clover:"org/samberi/123257328426",
+  square:"75/vladivostok/geo/ploshchad_bortsov_revolyutsii/1520635170",
+  trail:"11409/primorsky-krai/geo/bukhta_karpinskogo/4713446543",
+  mural:"75/vladivostok/house/semyonovskaya_ulitsa_1d/ZUoHaA9oSEUEVEJuYGJwcHVlYw0="
+};
+function yango(p){
+  const page=yangoPages[p.yango||p.key];
+  if(page)return `https://maps.yango.com/${page}/`;
+  return "https://maps.yango.com/75/vladivostok/?text="+encodeURIComponent((p.key==="airport"?"":"Владивосток, ")+p.ru);
+}
 function directions(p){
   const city=p.key==="airport"?"":", Владивосток";
   const destination=encodeURIComponent(p.ru+city+", Приморский край");
@@ -446,7 +498,7 @@ function transfer(text){
 }
 function placeDetails(p){
   const q=encodeURIComponent("海参崴 "+p.name.split(" · ")[0]);
-  const links=[anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google 地图","btn")];
+  const links=[anchor("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.ru+", Приморский край"),"Google 地图","btn"),anchor(yango(p),"Yango 导航","btn")];
   if(p.tel)links.push(anchor("tel:"+p.tel,"致电","btn"));
   if(p.url)links.push(anchor(p.url,"详情 / 来源","btn"));
   if(p.note)links.push(noteLink(p.note));
@@ -598,6 +650,7 @@ function openPlace(key){
   $("place-brief").innerHTML=stop?.brief||choice?.desc||overviewNotes[key]||"";
   $("place-address").textContent=place.ru;
   $("place-nav").href=directions({...place,key});
+  $("place-yango").href=yango({...place,key});
   placeCard.showModal();
   $("place-body").scrollTop=0;
 }
@@ -742,7 +795,7 @@ function draw(){
   $("atlas").style.setProperty("--day",DAYS[cur].color);
   $("map-title").textContent=titles[cur];
   $("map").innerHTML=[overviewMap,()=>airportMap(false),()=>charterMap(selected[2]),()=>theatreMap(selected[3]),()=>airportMap(true)][cur]();
-  $("map-note").innerHTML=`<strong>点标记或地名查看地点，再点「导航」打开 Google 地图。</strong>${tips[cur]}${cur?"编号对应时间轴，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例。`;
+  $("map-note").innerHTML=`<strong>点标记或地名查看地点，再选 Google 或 Yango 导航。</strong>${tips[cur]}${cur?"编号对应时间轴，橙色为酒店。"+(cur===2||cur===3?"虚线为乘车或换乘段。":""):"选日期查看分段路线。"}示意图不按比例。`;
 }
 function go(id){
   if(placeCard.open)placeCard.close();
